@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚽ Gaming Exam Pro | کوییز ۲۰۰ سوالی و جام حذفی فوتبال</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050a12; --panel:rgba(15,23,42,.88); --card:rgba(20,30,50,.8);
+  --border:rgba(255,255,255,.1); --neon:#00ff88; --neon2:#00c8ff;
+  --gold:#ffb800; --red:#ff3b5c; --text:#eef6ff; --muted:#94a9c9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  background:radial-gradient(circle at 15% 10%,#0d2138 0%,#050a12 55%,#020409 100%);
+  color:var(--text); min-height:100vh; padding-bottom:60px;
+}
+body::before{
+  content:""; position:fixed; inset:0;
+  background-image:linear-gradient(rgba(0,255,136,.035) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(0,255,136,.035) 1px,transparent 1px);
+  background-size:44px 44px; pointer-events:none; z-index:0;
+}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:20px}
+header{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  background:var(--panel);border:1px solid rgba(0,255,136,.22);border-radius:18px;
+  padding:14px 20px;backdrop-filter:blur(12px);box-shadow:0 0 25px rgba(0,255,136,.08);
+}
+.brand{font-weight:900;font-size:20px;display:flex;align-items:center;gap:8px}
+.brand span{color:var(--neon);text-shadow:0 0 12px rgba(0,255,136,.6)}
+.user-area{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{padding:5px 12px;border-radius:999px;font-size:12px;border:1px solid rgba(0,200,255,.4);background:rgba(0,200,255,.08);color:var(--neon2)}
+.pill.owner{border-color:var(--gold);color:var(--gold);background:rgba(255,184,0,.1)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.nav-btn{background:var(--card);color:var(--text);border:1px solid var(--border);padding:10px 18px;border-radius:12px;cursor:pointer;font-family:inherit;font-weight:600;font-size:14px;transition:.2s}
+.nav-btn:hover{border-color:var(--neon2)}
+.nav-btn.active{background:linear-gradient(90deg,rgba(0,255,136,.2),rgba(0,200,255,.2));border-color:var(--neon);color:var(--neon);box-shadow:0 0 16px rgba(0,255,136,.2)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;backdrop-filter:blur(10px);margin-bottom:18px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+h2{font-size:20px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+h3{font-size:16px;margin-bottom:10px;color:var(--neon2)}
+p.muted{color:var(--muted);font-size:14px;line-height:1.8}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}
+input,select,textarea{width:100%;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15);color:var(--text);padding:10px 12px;border-radius:10px;font-family:inherit;font-size:14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--neon)}
+.btn{border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:14px;padding:11px 20px;border-radius:12px;transition:.2s}
+.btn-primary{background:linear-gradient(90deg,#00ff88,#00c8ff);color:#041019;box-shadow:0 0 18px rgba(0,255,136,.35)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 0 26px rgba(0,255,136,.65)}
+.btn-ghost{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--neon2)}
+.btn-danger{background:rgba(255,59,92,.2);color:#ff8fa2;border:1px solid var(--red)}
+.btn-sm{padding:7px 12px;font-size:12px;border-radius:9px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.q-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;color:var(--muted);flex-wrap:wrap;gap:8px}
+.progress-bar{height:8px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-bottom:10px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--neon),var(--neon2));width:0%;transition:.3s}
+.timer-wrap{margin-bottom:16px}
+.timer-bar{height:10px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
+.timer-fill{height:100%;background:linear-gradient(90deg,#00ff88,#ffb800);width:100%;transition:width 1s linear}
+.timer-fill.danger{background:linear-gradient(90deg,#ffb800,#ff3b5c);animation:pulse .8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.q-text{font-size:19px;font-weight:700;margin:14px 0 18px;line-height:1.7}
+.options{display:grid;gap:10px}
+.opt{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);color:var(--text);padding:13px 16px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:15px;text-align:right;transition:.2s}
+.opt:hover{border-color:var(--neon2);background:rgba(0,200,255,.08)}
+.opt.correct{background:rgba(0,255,136,.18);border-color:var(--neon);color:var(--neon)}
+.opt.wrong{background:rgba(255,59,92,.18);border-color:var(--red);color:#ff8fa2}
+.diff-tag{font-size:11px;padding:3px 9px;border-radius:99px;font-weight:700}
+.diff-easy{background:rgba(0,255,136,.15);color:var(--neon)}
+.diff-medium{background:rgba(0,200,255,.15);color:var(--neon2)}
+.diff-hard{background:rgba(255,184,0,.18);color:var(--gold)}
+.diff-legend{background:rgba(255,59,92,.2);color:#ff8fa2}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.08);text-align:right}
+th{color:var(--muted);font-size:12px}
+.bracket-wrap{overflow-x:auto;padding:10px 0;direction:ltr}
+.bracket{display:flex;gap:18px;align-items:center;min-width:640px}
+.round-col{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:14px;direction:rtl}
+.round-title{font-size:12px;color:var(--muted);text-align:center;margin-bottom:4px}
+.match-card{background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.team-row{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:8px;font-size:13px;background:rgba(255,255,255,.03)}
+.team-row.winner{background:rgba(0,255,136,.15);color:var(--neon);font-weight:700;border:1px solid rgba(0,255,136,.4)}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:20px;right:20px;background:#0f172a;border:1px solid var(--neon);color:var(--neon);padding:12px 18px;border-radius:12px;font-size:14px;z-index:99;box-shadow:0 0 20px rgba(0,255,136,.3)}
+.stat-box{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px;text-align:center}
+.stat-box b{display:block;font-size:22px;color:var(--neon);margin-top:4px}
+@media(max-width:850px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">⚽ <span>Gaming Exam Pro</span> | کوییز ۲۰۰ سوالی فوتبال</div>
+    <div class="user-area" id="userArea"></div>
+  </header>
+
+  <nav id="mainNav"></nav>
+
+  <!-- ورود / ثبت‌نام -->
+  <section id="view-auth">
+    <div class="grid-2">
+      <div class="card">
+        <h2>🔐 ورود به حساب</h2>
+        <p class="muted">برای ورود به‌عنوان مالک سایت: نام کاربری <b>owner</b> و رمز <b>1234</b></p>
+        <label>نام کاربری</label>
+        <input id="loginUser" placeholder="owner یا نام بازیکن">
+        <label>رمز عبور</label>
+        <input id="loginPass" type="password" placeholder="رمز عبور">
+        <div style="margin-top:14px"><button class="btn btn-primary" onclick="doLogin()">ورود</button></div>
+      </div>
+      <div class="card">
+        <h2>📝 ثبت‌نام بازیکن جدید</h2>
+        <p class="muted">حساب بساز تا امتیازها و بردهایت ذخیره شود.</p>
+        <label>نام کاربری جدید</label>
+        <input id="regUser" placeholder="نام کاربری">
+        <label>رمز عبور</label>
+        <input id="regPass" type="password" placeholder="رمز عبور">
+        <div style="margin-top:14px"><button class="btn btn-primary" onclick="doRegister()">ثبت‌نام و ورود</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- خانه -->
+  <section id="view-home" class="hidden">
+    <div class="grid-2">
+      <div class="card">
+        <h2>👋 خوش آمدی، <span id="homeUsername" style="color:var(--neon)"></span></h2>
+        <p class="muted">بانک سوالات به ۲۰۰ سوال فوتبالی در ۴ سطح سختی ارتقا یافته و هر سوال <b>۳۰ ثانیه</b> تایمر دارد. جواب سریع = امتیاز پاداش!</p>
+        <div class="row" style="margin-top:16px">
+          <button class="btn btn-primary" onclick="switchTab('quiz')">🚀 شروع کوییز تدریجی</button>
+          <button class="btn btn-ghost" onclick="switchTab('tournament')">🏆 جام حذفی و دوئل</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>⏰ کوییزهای زمان‌دار برنامه‌ریزی‌شده</h2>
+        <div id="scheduleList"></div>
+      </div>
+    </div>
+    <div class="grid-4">
+      <div class="stat-box">امتیاز من <b id="myScore">0</b></div>
+      <div class="stat-box">بردهای دوئل <b id="myWins">0</b></div>
+      <div class="stat-box">کل سوالات <b id="totalQuestions">200</b></div>
+      <div class="stat-box">قهرمان فعلی <b id="currentChamp" style="font-size:15px">-</b></div>
+    </div>
+    <div class="card">
+      <h3>📊 ترکیب بانک سوالات</h3>
+      <div class="grid-4" id="diffBreakdown"></div>
+    </div>
+  </section>
+
+  <!-- کوییز -->
+  <section id="view-quiz" class="hidden">
+    <div class="card">
+      <h2>⚡ کوییز تدریجی (۳۰ ثانیه برای هر سوال)</h2>
+      <p class="muted">۶ سوال از آسان تا افسانه‌ای. هرچه سطح بالاتر، امتیاز بیشتر. اگر زیر ۱۵ ثانیه درست جواب بدهی +۵ امتیاز پاداش می‌گیری!</p>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-primary" onclick="startProgressiveQuiz()">شروع کوییز جدید</button>
+        <span id="quizStatus" class="muted"></span>
+      </div>
+    </div>
+    <div class="card hidden" id="quizBoard">
+      <div class="q-meta">
+        <span id="qProgress">سوال ۱ از ۶</span>
+        <span id="qDiff"></span>
+        <span id="qScore">امتیاز دور: ۰</span>
+        <span id="timerText" style="color:var(--neon);font-weight:700">⏱ ۳۰ ثانیه</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="qFill"></div></div>
+      <div class="timer-wrap"><div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div></div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="qOptions"></div>
+      <div id="qFeedback" style="margin-top:14px;font-weight:700;min-height:24px"></div>
+    </div>
+  </section>
+
+  <!-- جام حذفی -->
+  <section id="view-tournament" class="hidden">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2>🏆 جام حذفی و دوئل ۱v۱</h2>
+        <div class="row" id="tournamentControls"></div>
+      </div>
+      <p class="muted">هر مسابقه ۳ سوال ۳۰ ثانیه‌ای است. برنده به دور بعد صعود می‌کند.</p>
+      <div id="bracketContainer" style="margin-top:18px"></div>
+    </div>
+  </section>
+
+  <!-- جدول رده‌بندی -->
+  <section id="view-leaderboard" class="hidden">
+    <div class="card">
+      <h2>🥇 جدول رده‌بندی بازیکنان</h2>
+      <table>
+        <thead><tr><th>رتبه</th><th>نام کاربری</th><th>نقش</th><th>امتیاز</th><th>بردها</th></tr></thead>
+        <tbody id="leaderBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- پنل مالک -->
+  <section id="view-owner" class="hidden">
+    <div class="card">
+      <h2>🛠️ پنل مالک سایت (Owner)</h2>
+      <p class="muted">مدیریت ۲۰۰ سوال، افزودن سوال جدید یا گروهی، برنامه‌ریزی کوییز زمان‌دار، ساخت جام حذفی و پشتیبان‌گیری.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>➕ افزودن سوال تکی</h2>
+        <label>متن سوال</label>
+        <textarea id="newQText" rows="2"></textarea>
+        <div class="grid-2">
+          <div><label>گزینه ۱</label><input id="newQOpt0"></div>
+          <div><label>گزینه ۲</label><input id="newQOpt1"></div>
+          <div><label>گزینه ۳</label><input id="newQOpt2"></div>
+          <div><label>گزینه ۴</label><input id="newQOpt3"></div>
+        </div>
+        <div class="grid-2">
+          <div><label>گزینه درست</label><select id="newQAns"><option value="0">گزینه ۱</option><option value="1">گزینه ۲</option><option value="2">گزینه ۳</option><option value="3">گزینه ۴</option></select></div>
+          <div><label>سختی</label><select id="newQDiff"><option value="easy">معمولی/آسان (۱۰)</option><option value="medium">متوسط (۲۰)</option><option value="hard">سخت (۳۰)</option><option value="legend">خیلی سخت/افسانه‌ای (۵۰)</option></select></div>
+        </div>
+        <div style="margin-top:14px"><button class="btn btn-primary" onclick="addQuestion()">ذخیره سوال</button></div>
+      </div>
+
+      <div class="card">
+        <h2>📥 افزودن گروهی سوالات</h2>
+        <p class="muted">هر خط یک سوال: <code>متن|گزینه۱|گزینه۲|گزینه۳|گزینه۴|شماره جواب(۰تا۳)|سختی(e,m,h,l)</code></p>
+        <textarea id="bulkQuestions" rows="5" placeholder="سوال نمونه|گزینه۱|گزینه۲|گزینه۳|گزینه۴|0|h"></textarea>
+        <div class="row" style="margin-top:12px">
+          <button class="btn btn-primary" onclick="addBulkQuestions()">افزودن گروهی</button>
+          <button class="btn btn-ghost btn-sm" onclick="exportData()">📤 خروجی JSON</button>
+          <button class="btn btn-danger btn-sm" onclick="resetAllData()">ریست کامل</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⏰ برنامه‌ریزی کوییز زمان‌دار (۳۰ ثانیه برای هر سوال)</h2>
+      <div class="grid-3">
+        <div><label>عنوان دور</label><input id="roundTitle" placeholder="جام لیگ قهرمانان - هفته ۱"></div>
+        <div><label>سطح شروع</label><select id="roundStartDiff"><option value="easy">آسان</option><option value="medium">متوسط</option><option value="hard">سخت</option><option value="legend">خیلی سخت</option></select></div>
+        <div><label>تعداد سوال</label><select id="roundCount"><option value="5">۵ سوال</option><option value="10" selected>۱۰ سوال</option><option value="15">۱۵ سوال</option><option value="20">۲۰ سوال</option></select></div>
+        <div><label>شروع بعد از (دقیقه)</label><input id="roundMinutes" type="number" value="15"></div>
+      </div>
+      <div style="margin-top:14px"><button class="btn btn-primary" onclick="addScheduledRound()">افزودن به برنامه</button></div>
+    </div>
+
+    <div class="card">
+      <h2>📚 مدیریت بانک سوالات (<span id="ownerQCount">200</span> سوال)</h2>
+      <div class="row">
+        <input id="ownerSearch" placeholder="جستجوی سوال..." oninput="renderOwnerQuestions()" style="max-width:260px">
+        <select id="ownerDiffFilter" onchange="renderOwnerQuestions()" style="max-width:170px">
+          <option value="all">همه سطوح</option>
+          <option value="easy">معمولی/آسان</option>
+          <option value="medium">متوسط</option>
+          <option value="hard">سخت</option>
+          <option value="legend">خیلی سخت/افسانه‌ای</option>
+        </select>
+      </div>
+      <div id="ownerQList" style="margin-top:12px;max-height:320px;overflow:auto"></div>
+    </div>
+
+    <div class="card">
+      <h2>🏆 ساخت جام حذفی جدید</h2>
+      <div class="grid-3">
+        <div><label>نام جام</label><input id="cupName" placeholder="جام پادشاهان"></div>
+        <div><label>تعداد بازیکن</label><select id="cupSize"><option value="4">۴ نفره</option><option value="8">۸ نفره</option><option value="16">۱۶ نفره</option></select></div>
+        <div><label>بازیکنان (با کاما)</label><input id="cupPlayers" placeholder="علی, رضا, سارا, محمد"></div>
+      </div>
+      <div style="margin-top:14px"><button class="btn btn-primary" onclick="createTournament()">ساخت جام</button></div>
+    </div>
+
+    <div class="card">
+      <h2>🔑 تغییر رمز مالک</h2>
+      <div class="row">
+        <input id="newOwnerPass" type="password" placeholder="رمز جدید" style="max-width:260px">
+        <button class="btn btn-ghost" onclick="changeOwnerPass()">تغییر رمز</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ========== ۲۰۰ سوال فوتبالی (فرمت فشرده) ========== */
+const RAW_QUESTIONS = `
+کدام کشور بیشترین قهرمانی جام جهانی فوتبال را دارد؟|آلمان|برزیل|آرژانتین|ایتالیا|1|e
+لیونل مسی بیشترین دوران بازی خود را در کدام باشگاه گذراند؟|رئال مادرید|بارسلونا|پاری سن ژرمن|اینتر میامی|1|e
+کریستیانو رونالدو اهل کدام کشور است؟|اسپانیا|برزیل|پرتغال|فرانسه|2|e
+جام جهانی هر چند سال یک‌بار برگزار می‌شود؟|۲ سال|۳ سال|۴ سال|۵ سال|2|e
+کدام کشور میزبان جام جهانی ۲۰۲۲ بود؟|روسیه|قطر|امارات|عربستان|1|e
+آرژانتین در فینال جام جهانی ۲۰۲۲ کدام تیم را شکست داد؟|برزیل|فرانسه|کرواسی|انگلیس|1|e
+رنگ پیراهن اصلی تیم ملی ایتالیا چیست؟|قرمز|آبی|زرد|سفید|1|e
+کدام بازیکن معروف به «پادشاه فوتبال» است؟|مارادونا|پله|بکن‌باوئر|زیدان|1|e
+توپ طلا به بهترین بازیکن جهان توسط کدام مجله اهدا می‌شود؟|فرانس فوتبال|فوربس|بیلد|مارکا|0|e
+کدام باشگاه اسپانیایی لقب «کهکشانی‌ها» را داشت؟|بارسلونا|رئال مادرید|اتلتیکو مادرید|سویا|1|e
+دروازه‌بان افسانه‌ای سابق رئال مادرید و اسپانیا چه نام دارد؟|کاسیاس|بوفون|نویر|آلیسون|0|e
+کدام کشور در جام جهانی ۲۰۱۴ قهرمان شد؟|آرژانتین|آلمان|برزیل|هلند|1|e
+معتبرترین لیگ باشگاهی انگلیس چه نام دارد؟|لالیگا|سری آ|لیگ برتر|بوندس‌لیگا|2|e
+نیمار اهل کدام کشور است؟|آرژانتین|برزیل|پرتغال|اروگوئه|1|e
+کدام بازیکن بیشترین تعداد توپ طلا را برده است؟|مسی|رونالدو|پله|مارادونا|0|e
+بازی دو تیم رئال مادرید و بارسلونا چه نام دارد؟|دربی میلان|ال کلاسیکو|دربی مانچستر|سوپرجام|1|e
+جام جهانی ۲۰۱۸ در کدام کشور برگزار شد؟|برزیل|روسیه|آفریقای جنوبی|فرانسه|1|e
+کدام باشگاه آلمانی بیشترین قهرمانی بوندس‌لیگا را دارد؟|دورتموند|بایرن مونیخ|لایپزیگ|بایر لورکوزن|1|e
+در فوتبال هر تیم چند بازیکن در زمین دارد؟|۹|۱۰|۱۱|۱۲|2|e
+پنالتی از چند متری دروازه زده می‌شود؟|۹ متر|۱۰ متر|۱۱ متر|۱۲ متر|2|e
+کدام کشور قهرمان یورو ۲۰۲۰ شد؟|انگلیس|ایتالیا|فرانسه|اسپانیا|1|e
+چه کسی در فینال یورو ۲۰۲۰ ضربه پنالتی آخر انگلیس را مهار کرد؟|دوناروما|بوفون|سیریگو|پیاتزا|0|e
+کدام باشگاه‌ها در شهر لیورپول قرار دارند؟|منچستریونایتد|اورتون و لیورپول|چلسی|آرسنال|1|e
+لقب باشگاه آرسنال چیست؟|توپچی‌ها|شیاطین سرخ|آبی‌ها|خروس‌ها|0|e
+لقب باشگاه منچستریونایتد چیست؟|توپچی‌ها|شیاطین سرخ|قرمزها|شیرها|1|e
+کدام تیم ملی فوتبال لقب «سلسائو» دارد؟|آرژانتین|برزیل|پرتغال|اسپانیا|1|e
+کدام کشور میزبان جام جهانی ۲۰۱۰ بود؟|آفریقای جنوبی|آلمان|برزیل|روسیه|0|e
+در جام جهانی ۲۰۱۰ کدام کشور قهرمان شد؟|هلند|اسپانیا|آلمان|اروگوئه|1|e
+گل قهرمانی اسپانیا در فینال ۲۰۱۰ را چه کسی زد؟|تورس|اینیستا|ویا|ژاوی|1|e
+کدام بازیکن معروف به «پسر طلایی» فوتبال انگلیس است؟|وین رونی|مایکل اوون|هری کین|جود بلینگام|1|e
+کدام باشگاه ایتالیایی لقب «پیربانو» دارد؟|میلان|اینتر|یوونتوس|ناپولی|2|e
+کدام باشگاه ایتالیایی لقب «روسونری» دارد؟|آ.ث. میلان|یوونتوس|رم|لاتزیو|0|e
+کدام تیم سری آ به رنگ آبی آسمانی معروف است؟|ناپولی|میلان|فیورنتینا|تورینو|0|e
+کدام بازیکن در سال ۲۰۲۳ به اینتر میامی پیوست؟|مسی|رونالدو|نیمار|بنزما|0|e
+کریم بنزما در سال ۲۰۲۳ به کدام لیگ رفت؟|لیگ عربستان|ام‌ال‌اس|لیگ ژاپن|لیگ قطر|0|e
+کدام کشور میزبان جام جهانی ۲۰۲۶ به همراه آمریکا و مکزیک است؟|کانادا|برزیل|اسپانیا|آرژانتین|0|e
+تعداد تعویض مجاز در مسابقات رسمی فیفا معمولاً چند نفر است؟|۳|۵|۷|۹|1|e
+ضربه کرنر از کدام نقطه زمین زده می‌شود؟|گوشه زمین|وسط زمین|محوطه جریمه|نقطه پنالتی|0|e
+کارت زرد و قرمز توسط چه کسی به بازیکن داده می‌شود؟|داور|کمک‌داور|سرمربی|VAR|0|e
+کدام بازیکن بیشترین گل را برای تیم ملی پرتغال زده است؟|اویه‌آ|رونالدو|فیگو|کوستا|1|e
+کدام بازیکن بیشترین گل را برای تیم ملی آرژانتین زده است؟|باتیستوتا|مسی|مارادونا|آگوئرو|1|e
+تیم ملی فوتبال ژاپن با چه لقبی شناخته می‌شود؟|سامورایی‌های آبی|ببرها|اژدها|سامورایی‌های سرخ|0|e
+کدام کشور در جام ملت‌های آسیا ۲۰۲۳ قهرمان شد؟|اردن|قطر|ژاپن|ایران|1|e
+کدام باشگاه فرانسوی بیشترین قهرمانی اخیر لیگ ۱ را داشته است؟|مارسی|پاری سن ژرمن|لیون|موناکو|1|e
+کدام بازیکن سوئدی با قد بلند و شخصیت جنجالی معروف است؟|زلاتان ابراهیموویچ|لارسون|فورسبرگ|ایساک|0|e
+کدام بازیکن لهستانی در بایرن و بارسلونا گلزن قهار است؟|لواندوفسکی|شزنی|میلیک|ژیلینسکی|0|e
+کدام دروازه‌بان آلمانی به «دیوار برلین» معروف بود؟|اولیور کان|نویر|تراپ|لنو|0|e
+کدام کشورها بیشترین قهرمانی یورو را دارند؟|آلمان و اسپانیا|ایتالیا|فرانسه|انگلیس|0|e
+کدام بازیکن فرانسوی در فینال جام جهانی ۲۰۱۸ گل زد؟|امباپه|گریزمان|پوگبا|ژیرو|0|e
+در فینال جام جهانی ۱۹۸۶ آرژانتین کدام تیم را شکست داد؟|برزیل|آلمان غربی|ایتالیا|فرانسه|1|m
+اولین قهرمان جام جهانی ۱۹۳۰ کدام کشور بود؟|برزیل|اروگوئه|آرژانتین|ایتالیا|1|m
+زلاتان ابراهیموویچ در کدام کشور متولد شد؟|سوئد|نروژ|دانمارک|هلند|0|m
+رکورددار گلزنی در یک فصل ۳۸ هفته‌ای لیگ برتر انگلیس کیست؟|محمد صلاح|ارلینگ هالند|هری کین|آگوئرو|1|m
+رئال مادرید تا سال ۲۰۲۴ چند بار قهرمان لیگ قهرمانان اروپا شده است؟|۱۲|۱۳|۱۴|۱۵|3|m
+در فینال جام جهانی ۲۰۲۲ مسی چند گل به فرانسه زد؟|۱|۲|۳|۰|1|m
+سریع‌ترین گل تاریخ جام جهانی در چند ثانیه به ثمر رسید؟|۱۱ ثانیه|۲۰ ثانیه|۳۰ ثانیه|۴۵ ثانیه|0|m
+کدام باشگاه انگلیسی در سال ۱۹۹۹ سه‌گانه را برد؟|لیورپول|چلسی|منچستریونایتد|آرسنال|2|m
+کدام کشور میزبان جام جهانی ۱۹۹۸ بود؟|فرانسه|ایتالیا|آلمان|اسپانیا|0|m
+کدام کشور در جام جهانی ۱۹۹۸ قهرمان شد؟|برزیل|فرانسه|کرواسی|هلند|1|m
+کدام بازیکن در فینال ۱۹۹۸ دو گل به برزیل زد؟|زیدان|دوگاری|پتیت|آنری|0|m
+کدام کشور در جام جهانی ۲۰۰۲ قهرمان شد؟|آلمان|برزیل|ترکیه|کره جنوبی|1|m
+رونالدوی برزیلی در جام جهانی ۲۰۰۲ چند گل زد؟|۶|۷|۸|۹|2|m
+کدام کشور در جام جهانی ۲۰۰۶ قهرمان شد؟|فرانسه|ایتالیا|آلمان|پرتغال|1|m
+ضربه سر معروف زیدان به ماتراتزی در فینال کدام سال بود؟|۲۰۰۲|۲۰۰۶|۲۰۱۰|۲۰۱۴|1|m
+کدام تیم‌ها در جام جهانی ۲۰۱۰ در مرحله گروهی حذف شدند؟|ایتالیا و فرانسه|برزیل|آرژانتین|انگلیس|0|m
+در جام جهانی ۲۰۱۴ آلمان در نیمه‌نهایی برزیل را با چه نتیجه‌ای برد؟|۵-۰|۶-۱|۷-۱|۸-۰|2|m
+گل فینال جام جهانی ۲۰۱۴ آلمان به آرژانتین را چه کسی زد؟|گوتزه|مولر|کلوزه|شواینشتایگر|0|m
+میروسلاو کلوزه در جام جهانی چند گل زده است؟|۱۴|۱۵|۱۶|۱۷|2|m
+کدام بازیکن رکورددار بیشترین گل در تاریخ جام‌های جهانی است؟|رونالدو برزیلی|کلوزه|پله|مولر|1|m
+کدام کشور در جام جهانی ۱۹۵۴ معجزه برن را رقم زد؟|مجارستان|آلمان غربی|اتریش|اروگوئه|1|m
+کدام تیم در جام جهانی ۱۹۵۰ در خانه مغلوب اروگوئه شد و ماراکانازو نام گرفت؟|برزیل|آرژانتین|ایتالیا|اسپانیا|0|m
+کدام کشور در جام جهانی ۱۹۷۴ قهرمان شد؟|هلند|آلمان غربی|برزیل|لهستان|1|m
+کدام کشور در جام جهانی ۱۹۷۸ در خانه قهرمان شد؟|آرژانتین|برزیل|هلند|ایتالیا|0|m
+کدام کشور در جام جهانی ۱۹۸۲ قهرمان شد؟|ایتالیا|برزیل|آلمان غربی|فرانسه|0|m
+پائولو روسی در جام جهانی ۱۹۸۲ چند گل زد؟|۴|۵|۶|۷|2|m
+کدام دروازه‌بان ایتالیایی در جام جهانی ۱۹۸۲ درخشید؟|دینو زوف|بوفون|تولدو|پالیوکا|0|m
+دیگو مارادونا در جام جهانی ۱۹۸۶ در نیمه‌نهایی کدام تیم را حذف کرد؟|انگلیس|بلژیک|آلمان|فرانسه|1|m
+گل معروف «دست خدا» مارادونا مقابل کدام تیم بود؟|انگلیس|بلژیک|ایتالیا|برزیل|0|m
+کدام کشور در جام جهانی ۱۹۹۰ قهرمان شد؟|آرژانتین|آلمان غربی|ایتالیا|انگلیس|1|m
+کدام کشور در جام جهانی ۱۹۹۴ قهرمان شد؟|برزیل|ایتالیا|سوئد|بلغارستان|0|m
+روبرتو باجو در فینال ۱۹۹۴ ضربه پنالتی را به کجا زد؟|به تیرک|بالای دروازه|گل شد|مهار شد|1|m
+کدام بازیکن بلغارستانی در جام ۱۹۹۴ آقای گل شد؟|استویچکوف|بالاکوف|لتچکوف|کوستادینوف|0|m
+کدام باشگاه هلندی در دهه ۷۰ و ۹۵ قهرمان اروپا شد؟|آژاکس|پی‌اس‌وی|فاینورد|آلکمار|0|m
+یوهان کرویف با کدام باشگاه اسپانیایی به قهرمانی اروپا رسید؟|رئال مادرید|بارسلونا|اتلتیکو|والنسیا|1|m
+کدام کشور در یورو ۲۰۱۶ قهرمان شد؟|فرانسه|پرتغال|آلمان|ولز|1|m
+کدام کشور در یورو ۲۰۱۲ قهرمان شد؟|اسپانیا|ایتالیا|آلمان|پرتغال|0|m
+کدام کشور در یورو ۲۰۰۸ قهرمان شد؟|آلمان|اسپانیا|روسیه|ترکیه|1|m
+کدام کشور در یورو ۲۰۰۴ شگفتی را آفرید و قهرمان شد؟|یونان|پرتغال|چک|هلند|0|m
+کدام کشور در یورو ۲۰۰۰ قهرمان شد؟|ایتالیا|فرانسه|هلند|پرتغال|1|m
+کدام بازیکن در یورو ۲۰۰۰ گل طلایی فینال را زد؟|ترزگه|آنری|زیدان|ویرا|0|m
+کدام کشور در کوپا آمه‌ریکا بیشترین قهرمانی را دارد؟|برزیل|اروگوئه|آرژانتین|شیلی|1|m
+کدام کشور در کوپا آمه‌ریکا ۲۰۲۱ قهرمان شد؟|برزیل|آرژانتین|کلمبیا|اروگوئه|1|m
+کدام باشگاه آرژانتینی رقیب سنتی بوکا جونیورز است؟|ریور پلاته|راسینگ|ایندیپندینته|سن لورنزو|0|m
+کدام باشگاه آرژانتینی بیشترین قهرمانی لیبرتادورس را دارد؟|ایندیپندینته|بوکا|ریور|راسینگ|0|m
+کدام باشگاه اسپانیایی در سال ۲۰۲۳ لیگ اروپا را برد؟|سویا|رئال مادرید|ویارئال|رئال بتیس|0|m
+سویا تا سال ۲۰۲۳ چند بار قهرمان لیگ اروپا شده است؟|۵|۶|۷|۸|2|m
+کدام باشگاه انگلیسی بیشترین قهرمانی لیگ برتر را دارد؟|منچستریونایتد|منچسترسیتی|چلسی|لیورپول|0|m
+لیورپول در کدام سال قهرمان لیگ برتر شد؟|۲۰۱۸|۲۰۱۹|۲۰۲۰|۲۰۲۱|2|m
+کدام بازیکن مصری در لیورپول می‌درخشد؟|محمد صلاح|سادیو مانه|فیرمینو|جوتا|0|m
+در فینال ۱۹۹۹ لیگ قهرمانان، منچستریونایتد در وقت‌های اضافه چند گل زد؟|۱|۲|۳|۴|1|h
+کدام تیم در جام جهانی ۱۹۵۴ معجزه برن را رقم زد؟|آلمان غربی|مجارستان|برزیل|اتریش|0|h
+رکورددار بیشترین گل در یک دوره جام جهانی کیست؟|پله|ژوست فونتین|گرد مولر|رونالدو|1|h
+سرمربی تیم ملی ایتالیا در قهرمانی ۲۰۰۶ چه کسی بود؟|آنچلوتی|لیپی|پراندلی|مانچینی|1|h
+کدام کشور آفریقایی در جام جهانی ۲۰۲۲ به نیمه‌نهایی رسید؟|سنگال|غنا|مراکش|کامرون|2|h
+تنها دروازه‌بان تاریخ که توپ طلا گرفت چه کسی بود؟|بوفون|کاسیاس|لو یاشین|شمایکل|2|h
+آلفردو دی استفانو در ۵ فینال اول اروپایی رئال مادرید چند گل زد؟|۴|۵|۷|۹|2|h
+کدام تیم در جام جهانی ۱۹۸۲ در نیمه‌نهایی فرانسه را در پنالتی حذف کرد؟|آلمان غربی|ایتالیا|برزیل|لهستان|0|h
+کدام بازیکن در فینال جام جهانی ۱۹۶۶ هت‌تریک کرد؟|جف هرست|بابی چارلتون|پله|اوزه‌بیو|0|h
+کدام کشور در جام جهانی ۱۹۶۶ قهرمان شد؟|انگلیس|آلمان غربی|پرتغال|شوروی|0|h
+کدام بازیکن پرتغالی در جام جهانی ۱۹۶۶ آقای گل شد؟|اوزه‌بیو|کریستیانو رونالدو|کولونا|تورس|0|h
+کدام کشور میزبان جام جهانی ۱۹۶۶ بود؟|انگلیس|فرانسه|مکزیک|شیلی|0|h
+کدام کشور میزبان جام جهانی ۱۹۷۰ بود؟|مکزیک|آلمان|اسپانیا|ایتالیا|0|h
+گل چهارم معروف برزیل در فینال ۱۹۷۰ را چه کسی زد؟|کارلوس آلبرتو|توستائو|پله|ریولینو|0|h
+کدام دروازه‌بان برزیلی در جام‌های ۱۹۵۸ و ۱۹۶۲ قهرمان شد؟|گیلما|تافارل|دیدی|نلسون|0|h
+کدام بازیکن برزیلی در جام ۱۹۶۲ آقای گل مشترک شد؟|گارینشا و واورا|پله|توستائو|ژائو|0|h
+کدام کشور میزبان جام جهانی ۱۹۶۲ بود؟|شیلی|برزیل|آرژانتین|اروگوئه|0|h
+کدام کشور میزبان جام جهانی ۱۹۵۸ بود؟|سوئد|سوئیس|شیلی|برزیل|0|h
+کدام کشور میزبان جام جهانی ۱۹۵۴ بود؟|سوئیس|سوئد|فرانسه|آلمان|0|h
+کدام کشور میزبان جام جهانی ۱۹۵۰ بود؟|برزیل|اروگوئه|ایتالیا|سوئیس|0|h
+کدام بازیکن به عنوان اولین آقای گل تاریخ جام جهانی شناخته می‌شود؟|گی‌یرمو استابیله|لئونیداس|پله|فونتین|0|h
+در جام جهانی ۱۹۳۴ کدام کشور قهرمان شد؟|ایتالیا|چکسلواکی|آلمان|اتریش|0|h
+در جام جهانی ۱۹۳۸ کدام کشور قهرمان شد؟|ایتالیا|مجارستان|برزیل|فرانسه|0|h
+کدام کشور میزبان جام جهانی ۱۹۳۴ بود؟|ایتالیا|فرانسه|برزیل|سوئیس|0|h
+کدام کشور میزبان جام جهانی ۱۹۳۸ بود؟|فرانسه|ایتالیا|آرژانتین|انگلیس|0|h
+کدام بازیکن برزیلی لقب «پدیده» را داشت؟|رونالدو|رونالدینیو|ریوالدو|روماریو|0|h
+رونالدینیو در کدام سال توپ طلا گرفت؟|۲۰۰۳|۲۰۰۴|۲۰۰۵|۲۰۰۶|2|h
+کاکا در کدام سال توپ طلا گرفت؟|۲۰۰۵|۲۰۰۶|۲۰۰۷|۲۰۰۸|2|h
+کریستیانو رونالدو اولین توپ طلای خود را در کدام سال گرفت؟|۲۰۰۶|۲۰۰۷|۲۰۰۸|۲۰۰۹|2|h
+لیونل مسی اولین توپ طلای خود را در کدام سال گرفت؟|۲۰۰۸|۲۰۰۹|۲۰۱۰|۲۰۱۱|1|h
+کدام بازیکن بین ۲۰۰۹ تا ۲۰۱۲ چهار توپ طلای متوالی گرفت؟|مسی|رونالدو|ژاوی|اینیستا|0|h
+کدام بازیکن بیشترین تعداد گل در یک سال تقویمی را به ثمر رساند؟|مسی (۹۱ گل)|رونالدو|لواندوفسکی|مولر|0|h
+رابرت لواندوفسکی در کدام بازی ۵ گل در ۹ دقیقه زد؟|وولفسبورگ|دورتموند|شالکه|لایپزیک|0|h
+کدام دروازه‌بان در فینال ۲۰۰۵ استانبول برای لیورپول معجزه کرد؟|دودک|کاراگر|جرارد|آلونسو|0|h
+میلان در فینال استانبول ۲۰۰۵ با چه نتیجه‌ای نیمه اول را برد؟|۲-۰|۳-۰|۴-۰|۲-۱|1|h
+کدام بازیکن گل اول لیورپول در فینال ۲۰۰۵ را زد؟|جرارد|آلونسو|اسمیچر|باروش|0|h
+بارسلونا در فینال لیگ قهرمانان ۲۰۰۶ کدام تیم را شکست داد؟|آرسنال|میلان|چلسی|منچستریونایتد|0|h
+کدام بازیکنان در فینال ۲۰۰۶ برای بارسلونا گل زدند؟|اتوئو و بلتی|مسی و اتوئو|هنری و ژاوی|رونالدینیو و اتوئو|0|h
+منچستریونایتد در فینال ۲۰۰۸ کدام تیم را در پنالتی شکست داد؟|چلسی|بارسلونا|بایرن|لیورپول|0|h
+کدام بازیکن پنالتی آخر چلسی در فینال ۲۰۰۸ را خراب کرد؟|جان تری|لمپارد|بالاک|آنلکا|0|h
+بارسلونا در فینال ۲۰۰۹ کدام تیم را شکست داد؟|منچستریونایتد|آرسنال|چلسی|بایرن|0|h
+بارسلونا در فینال ۲۰۱۱ ومبلی کدام تیم را شکست داد؟|منچستریونایتد|رئال مادرید|چلسی|آرسنال|0|h
+کدام مربی با بارسلونا در ۲۰۰۹ و ۲۰۱۱ قهرمان اروپا شد؟|گوردیولا|انریکه|والورده|کومان|0|h
+رئال مادرید در فینال ۲۰۱۴ لیسبون کدام تیم را شکست داد؟|اتلتیکو مادرید|بارسلونا|بایرن|یوونتوس|0|h
+گل تساوی سرخیو راموس در فینال ۲۰۱۴ در چه دقیقه‌ای زده شد؟|۹۰+۳|۸۵|۸۸|۹۰|0|h
+کدام بازیکن در فینال ۲۰۱۸ لیگ قهرمانان با قیچی برگردان گل زد؟|گرت بیل|رونالدو|بنزما|مارسلو|0|h
+لیورپول در فینال ۲۰۱۹ کدام تیم را شکست داد؟|تاتنهام|رئال مادرید|آژاکس|بارسلونا|0|h
+کدام تیم در نیمه‌نهایی ۲۰۱۹ بارسلونا را ۴-۰ حذف کرد؟|لیورپول|آژاکس|تاتنهام|رم|0|h
+بایرن مونیخ در فینال ۲۰۲۰ کدام تیم را شکست داد؟|پاری سن ژرمن|لیون|لایپزیک|بارسلونا|0|h
+چلسی در فینال ۲۰۲۱ کدام تیم را شکست داد؟|منچسترسیتی|رئال مادرید|پورتو|اتلتیکو|0|h
+کدام بازیکن در ۵ دوره مختلف جام جهانی بازی کرد (۱۹۸۲ تا ۱۹۹۸)؟|لوتار ماتیوس|پله|مارادونا|باجو|0|l
+بنفیکا تا سال ۲۰۲۴ چند فینال جام اروپا/لیگ قهرمانان را از دست داده است؟|۵|۶|۷|۸|2|l
+رکورددار بیشترین حضور در دربی میلان کیست؟|فرانکو بارزی|پائولو مالدینی|خانیرو زانتی|دل‌پیرو|1|l
+کدام تیم در لیگ قهرمانان ۲۰۲۰ با ۱۰۰٪ برد قهرمان شد؟|لیورپول|بایرن مونیخ|رئال مادرید|منچسترسیتی|1|l
+اولین بازیکنی که در ۵ جام جهانی بازی کرد (۱۹۵۰ تا ۱۹۶۶) کیست؟|آنتونیو کارباخال|بابی چارلتون|لوتار ماتیوس|پله|0|l
+در جام جهانی ۱۹۵۰ انگلیس در اولین حضورش مغلوب کدام کشور شد؟|آمریکا|اسپانیا|شیلی|سوئیس|0|l
+کدام گزینه‌ها در ۳ فینال مختلف جام جهانی گل زده‌اند؟|پله|مسی|امباپه|هر سه|3|l
+برنده توپ طلای ۱۹۹۵ که اولین غیراروپایی بود؟|جورج وه‌آ|رونالدو|لیبرمن|روماریو|0|l
+در جام جهانی ۱۹۵۴ کدام تیم ترکیه را ۷-۲ شکست داد؟|آلمان غربی|مجارستان|برزیل|اروگوئه|0|l
+کدام کشور در اولین دوره کوپا آمه‌ریکا (۱۹۱۶) قهرمان شد؟|اروگوئه|آرژانتین|برزیل|شیلی|0|l
+کدام باشگاه اروگوئه‌ای بیشترین قهرمانی جام لیبرتادورس را دارد؟|پنیارول|ناسیونال|دفنسور|دانوبیو|0|l
+کدام باشگاه آرژانتینی ۷ بار قهرمان لیبرتادورس شده است؟|ایندیپندینته|بوکا جونیورز|ریور پلاته|استودیانتس|0|l
+اولین گل تاریخ جام جهانی توسط چه کسی زده شد؟|لوسین لوران|استابیله|دورادو|کاسترو|0|l
+در جام جهانی ۱۹۳۴ کدام بازیکن ایتالیا آقای گل شد؟|اولدریش نیدلی|شیاویو|فیراری|ماتئا|0|l
+در جام جهانی ۱۹۳۸ کدام کشور آقای گل را داشت؟|برزیل (لیونیداس)|مجارستان|ایتالیا|فرانسه|0|l
+کدام دروازه‌بان شوروی در جام جهانی ۱۹۵۸ افسانه‌ای بود؟|لئونید یاشین|گیلما|بوفون|زوف|0|l
+کدام بازیکنان سوئدی در فینال جام جهانی ۱۹۵۸ گل زدند؟|لیدهولم و سیمونسون|اسکید|گرن|همگرن|0|l
+در جام جهانی ۱۹۷۴ کدام بازیکن لهستانی آقای گل شد؟|گژگوش لاتو|دینا|شماخ|بونیک|0|l
+کدام کشور در جام جهانی ۱۹۷۴ با «فوتبال توتال» تحسین شد اما قهرمان نشد؟|هلند|آلمان غربی|برزیل|لهستان|0|l
+کدام بازیکنان در فینال جام جهانی ۱۹۷۸ برای آرژانتین به هلند گل زدند؟|کمپس و برتی|آردیلس|مندا|پاسارلا|0|l
+کدام بازیکن آرژانتینی در جام ۱۹۷۸ آقای گل شد؟|ماریو کمپس|مارادونا|والدانو|کرویف|0|l
+کدام دروازه‌بان لهستانی در جام‌های ۷۴ و ۸۲ درخشید؟|یان توماشفسکی|شیمونوویچ|دودک|بویاک|0|l
+کدام بازیکن فرانسوی در جام جهانی ۱۹۸۲ مقابل شوماخر مصدوم شد؟|پاتریک باتیستون|پلاتینی|ژیرس|تسگانا|0|l
+بازی فرانسه و آلمان ۱۹۸۲ در نیمه‌نهایی وقت اضافه با چه نتیجه‌ای بود؟|۳-۳|۲-۲|۴-۴|۳-۲|0|l
+کدام بازیکن شوروی در جام ۱۹۸۶ توپ طلا را گرفت؟|ایگور بلانوف|داسایف|زاویاروف|پروتاسوف|0|l
+کدام کشور در جام جهانی ۱۹۹۰ کامرون را در یک‌چهارم حذف کرد؟|انگلیس|آرژانتین|ایتالیا|کلمبیا|0|l
+کدام بازیکن کامرونی در جام ۱۹۹۰ اخراج شد و جنجال آفرید؟|بنژامین ماسینگ|روگر میلا|بییک|کوند|0|l
+روگر میلا در جام ۱۹۹۰ در چه سنی گل زد؟|۳۸ سال|۳۴|۳۶|۴۰|0|l
+کدام بازیکن ایتالیایی در جام ۱۹۹۰ آقای گل شد؟|سالواتوره سیلوا|باجو|شیلاجی|ویالی|0|l
+کدام کشور میزبان جام جهانی ۱۹۹۴ بود؟|آمریکا|مکزیک|فرانسه|اسپانیا|0|l
+کدام بازیکن روسی در جام ۱۹۹۴ پنج گل در یک بازی زد؟|اولگ سالنکو|کارپین|بسلرتسوف|آنوپکو|0|l
+کدام بازیکن در فینال ۱۹۹۴ پنالتی آخر ایتالیا را از دست داد؟|روبرتو باجو|بارزی|ماسارو|آلبرتینی|0|l
+کدام بازیکن برزیلی در جام ۱۹۹۴ بهترین بازیکن انتخاب شد؟|روماریو|ببتو|دونگا|برانکو|0|l
+کدام تیم در جام جهانی ۱۹۹۸ در یک‌هشتم انگلیس را در پنالتی حذف کرد؟|آرژانتین|فرانسه|برزیل|هلند|0|l
+کدام بازیکن انگلیسی در جام ۱۹۹۸ مقابل آرژانتین اخراج شد؟|دیوید بکام|رونی|اوون|شیرر|0|l
+کدام بازیکن کروات در جام ۱۹۹۸ آقای گل شد؟|داور شوکر|بوکشیچ|پروسینچکی|بابان|0|l
+کدام کشورها در جام جهانی ۲۰۰۲ میزبان مشترک بودند؟|کره جنوبی و ژاپن|چین و ژاپن|کره و چین|ژاپن و استرالیا|0|l
+کدام بازیکن کره‌ای در جام ۲۰۰۲ گل‌های مهمی زد؟|آن جونگ هوان|پارک جی سونگ|لی چون سو|سئول کی هیون|0|l
+کدام دروازه‌بان آلمانی در جام ۲۰۰۲ بهترین دروازه‌بان شد؟|اولیور کان|نویر|لنو|تراپ|0|l
+کدام کشور در نیمه‌نهایی جام جهانی ۲۰۰۲ ترکیه را شکست داد؟|برزیل|آلمان|کره جنوبی|اسپانیا|0|l
+کدام بازیکن ترک در جام ۲۰۰۲ درخشید؟|هاکان شوکور|ایلهان مانسیز|امره|روشتو|0|l
+بازی پرتغال و هلند در جام ۲۰۰۶ به چه معروف شد؟|نبرد نورنبرگ|نبرد لیسبون|کشتار آمستردام|جنگ مادرید|0|l
+کدام بازیکن آلمانی در جام ۲۰۰۶ جوان و گلزن بود؟|لوکاس پودولسکی|کلوزه|شواینشتایگر|مولر|0|l
+کدام کشور در نیمه‌نهایی جام جهانی ۲۰۱۰ آلمان را حذف کرد؟|اسپانیا|هلند|اروگوئه|آرژانتین|0|l
+کدام بازیکن اروگوئه‌ای در جام ۲۰۱۰ دست روی توپ زد و اخراج شد؟|لوییس سوارز|کاوانی|فورلان|گودین|0|l
+کدام بازیکن کلمبیایی در جام ۲۰۱۴ آقای گل شد؟|خامس رودریگز|فالکائو|کوادرادو|ایگواین|0|l
+کدام بازیکن آلمانی در فینال ۲۰۱۴ گل قهرمانی را زد؟|ماریو گوتزه|مولر|کلوزه|اوزیل|0|l
+`.trim();
+
+const DIFF_POINTS={easy:10,medium:20,hard:30,legend:50};
+const DIFF_FA={easy:'معمولی/آسان',medium:'متوسط',hard:'سخت',legend:'خیلی سخت/افسانه‌ای'};
+const DIFF_CODE={e:'easy',m:'medium',h:'hard',l:'legend'};
+const DB_KEY='gaming_exam_pro_v3';
+
+function parseRawQuestions(){
+  return RAW_QUESTIONS.split('\n').map(line=>line.trim()).filter(Boolean).map((line,i)=>{
+    const p=line.split('|');
+    if(p.length<7) return null;
+    return {
+      id:i+1,
+      text:p[0].trim(),
+      options:[p[1].trim(),p[2].trim(),p[3].trim(),p[4].trim()],
+      answer:Number(p[5]),
+      difficulty:DIFF_CODE[p[6].trim()]||'easy'
+    };
+  }).filter(Boolean);
+}
+
+function loadDB(){
+  const raw=localStorage.getItem(DB_KEY);
+  if(raw) return JSON.parse(raw);
+  const db={
+    users:[
+      {username:'owner',password:'1234',role:'owner',score:0,wins:0},
+      {username:'ali',password:'123',role:'player',score:150,wins:2},
+      {username:'sara',password:'123',role:'player',score:110,wins:1},
+      {username:'reza',password:'123',role:'player',score:80,wins:1},
+      {username:'mohammad',password:'123',role:'player',score:50,wins:0}
+    ],
+    questions:parseRawQuestions(),
+    schedule:[
+      {id:1,title:'جام لیگ قهرمانان - دور اول (۱۰ سوال)',startAt:Date.now()+15*60000,startDiff:'medium',count:10}
+    ],
+    tournament:{
+      name:'جام پادشاهان',size:4,
+      rounds:[
+        [{p1:'ali',p2:'reza',winner:'ali'},{p1:'sara',p2:'mohammad',winner:'sara'}],
+        [{p1:'ali',p2:'sara',winner:'ali'}]
+      ],
+      champion:'ali'
+    },
+    currentUser:null
+  };
+  localStorage.setItem(DB_KEY,JSON.stringify(db));
+  return db;
+}
+
+let DB=loadDB();
+let activeTab='home';
+let quizState=null;
+let questionTimer=null;
+let timeLeft=30;
+
+function saveDB(){localStorage.setItem(DB_KEY,JSON.stringify(DB));}
+function toast(msg){
+  const el=document.createElement('div');
+  el.className='toast';el.textContent=msg;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),2300);
+}
+const toFa=n=>n.toString().replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+
+/* ========== احراز هویت ========== */
+function doLogin(){
+  const u=document.getElementById('loginUser').value.trim();
+  const p=document.getElementById('loginPass').value.trim();
+  const user=DB.users.find(x=>x.username.toLowerCase()===u.toLowerCase()&&x.password===p);
+  if(!user) return toast('❌ نام کاربری یا رمز اشتباه است');
+  DB.currentUser=user.username; saveDB(); renderAll(); switchTab('home');
+  toast(`✅ خوش آمدی ${user.username}`);
+}
+function doRegister(){
+  const u=document.getElementById('regUser').value.trim();
+  const p=document.getElementById('regPass').value.trim();
+  if(u.length<3) return toast('نام کاربری حداقل ۳ حرف باشد');
+  if(p.length<3) return toast('رمز حداقل ۳ کاراکتر باشد');
+  if(DB.users.some(x=>x.username.toLowerCase()===u.toLowerCase())) return toast('این نام کاربری قبلاً گرفته شده');
+  DB.users.push({username:u,password:p,role:'player',score:0,wins:0});
+  DB.currentUser=u; saveDB(); renderAll(); switchTab('home');
+  toast('🎉 ثبت‌نام انجام شد!');
+}
+function logout(){DB.currentUser=null;saveDB();renderAll();switchTab('auth');}
+function getCurrentUser(){return DB.currentUser?DB.users.find(u=>u.username===DB.currentUser):null;}
+
+/* ========== ناوبری ========== */
+function switchTab(tab){
+  stopTimer();
+  activeTab=tab;
+  ['auth','home','quiz','tournament','leaderboard','owner'].forEach(t=>{
+    const el=document.getElementById('view-'+t);
+    if(el) el.classList.toggle('hidden',t!==tab);
+  });
+  renderNav();
+  if(tab==='home') renderHome();
+  if(tab==='leaderboard') renderLeaderboard();
+  if(tab==='tournament') renderTournament();
+  if(tab==='owner') renderOwner();
+}
+function renderNav(){
+  const nav=document.getElementById('mainNav');
+  const u=getCurrentUser();
+  const items=[];
+  if(!u) items.push({id:'auth',label:'🔐 ورود / ثبت‌نام'});
+  else{
+    items.push({id:'home',label:'🏠 خانه'});
+    items.push({id:'quiz',label:'⚡ کوییز ۳۰ثانیه‌ای'});
+    items.push({id:'tournament',label:'🏆 جام حذفی'});
+    items.push({id:'leaderboard',label:'🥇 رده‌بندی'});
+    if(u.role==='owner') items.push({id:'owner',label:'🛠️ پنل مالک'});
+  }
+  nav.innerHTML=items.map(it=>`<button class="nav-btn ${activeTab===it.id?'active':''}" onclick="switchTab('${it.id}')">${it.label}</button>`).join('');
+}
+function renderHeaderUser(){
+  const area=document.getElementById('userArea');
+  const u=getCurrentUser();
+  if(!u){area.innerHTML=`<span class="pill">حالت مهمان</span>`;return;}
+  area.innerHTML=`
+    <span class="pill ${u.role==='owner'?'owner':''}">${u.username} • ${u.role==='owner'?'مالک سایت':'بازیکن'} • ${toFa(u.score)} امتیاز</span>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">خروج</button>`;
+}
+
+/* ========== خانه ========== */
+function renderHome(){
+  const u=getCurrentUser(); if(!u) return;
+  document.getElementById('homeUsername').textContent=u.username;
+  document.getElementById('myScore').textContent=toFa(u.score);
+  document.getElementById('myWins').textContent=toFa(u.wins);
+  document.getElementById('totalQuestions').textContent=toFa(DB.questions.length);
+  document.getElementById('currentChamp').textContent=DB.tournament?.champion?`👑 ${DB.tournament.champion}`:'-';
+
+  const counts={easy:0,medium:0,hard:0,legend:0};
+  DB.questions.forEach(q=>counts[q.difficulty]++);
+  document.getElementById('diffBreakdown').innerHTML=Object.keys(counts).map(k=>`
+    <div class="stat-box"><span class="diff-tag diff-${k}">${DIFF_FA[k]}</span><b>${toFa(counts[k])}</b></div>
+  `).join('');
+
+  const list=document.getElementById('scheduleList');
+  if(!DB.schedule.length){list.innerHTML=`<p class="muted">فعلاً دور زمان‌داری برنامه‌ریزی نشده.</p>`;return;}
+  list.innerHTML=DB.schedule.map(s=>{
+    const left=Math.max(0,s.startAt-Date.now());
+    const mins=Math.floor(left/60000), secs=Math.floor((left%60000)/1000);
+    const diffFa=DIFF_FA[s.startDiff]||s.startDiff;
+    return `<div style="background:rgba(0,0,0,.3);padding:12px;border-radius:12px;margin-bottom:10px;border:1px solid rgba(255,255,255,.08)">
+      <b>${s.title}</b> — سطح ${diffFa} • ${toFa(s.count||10)} سوال • ۳۰ ثانیه هر سوال
+      <div class="muted" style="font-size:12px;margin-top:4px">⏳ ${toFa(mins)} دقیقه و ${toFa(secs)} ثانیه تا شروع</div>
+      <button class="btn btn-primary btn-sm" style="margin-top:8px" onclick="startScheduledQuiz(${s.id})">ورود به این دور</button>
+    </div>`;
+  }).join('');
+}
+
+/* ========== کوییز با تایمر ۳۰ ثانیه ========== */
+function stopTimer(){if(questionTimer){clearInterval(questionTimer);questionTimer=null;}}
+
+function shuffleOptions(q){
+  const indexed=q.options.map((text,i)=>({text,isCorrect:i===q.answer}));
+  for(let i=indexed.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [indexed[i],indexed[j]]=[indexed[j],indexed[i]];
+  }
+  return {
+    ...q,
+    shuffledOptions:indexed.map(x=>x.text),
+    shuffledAnswer:indexed.findIndex(x=>x.isCorrect)
+  };
+}
+
+function startProgressiveQuiz(){
+  const u=getCurrentUser(); if(!u) return toast('اول وارد شو');
+  const order=['easy','medium','hard','hard','legend','legend'];
+  const picked=[];
+  for(const diff of order){
+    const pool=DB.questions.filter(q=>q.difficulty===diff);
+    if(pool.length){
+      const q=pool[Math.floor(Math.random()*pool.length)];
+      picked.push(shuffleOptions(q));
+    }
+  }
+  quizState={questions:picked,index:0,score:0,mode:'progressive'};
+  document.getElementById('quizBoard').classList.remove('hidden');
+  document.getElementById('quizStatus').textContent='کوییز در حال اجراست (۳۰ ثانیه هر سوال)...';
+  renderQuizQuestion();
+}
+
+function startScheduledQuiz(id){
+  const s=DB.schedule.find(x=>x.id===id); if(!s) return;
+  const startPool=DB.questions.filter(q=>q.difficulty===s.startDiff);
+  const otherPool=DB.questions.filter(q=>q.difficulty!==s.startDiff);
+  const chosen=[...startPool,...otherPool].slice(0,s.count||10).map(shuffleOptions);
+  quizState={questions:chosen,index:0,score:0,mode:'scheduled'};
+  switchTab('quiz');
+  document.getElementById('quizBoard').classList.remove('hidden');
+  document.getElementById('quizStatus').textContent=`⏰ دور زمان‌دار: ${s.title}`;
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion(){
+  if(!quizState) return;
+  stopTimer();
+  if(quizState.index>=quizState.questions.length) return finishQuiz();
+
+  const q=quizState.questions[quizState.index];
+  document.getElementById('qProgress').textContent=`سوال ${toFa(quizState.index+1)} از ${toFa(quizState.questions.length)}`;
+  document.getElementById('qDiff').innerHTML=`<span class="diff-tag diff-${q.difficulty}">${DIFF_FA[q.difficulty]} • ${toFa(DIFF_POINTS[q.difficulty])} امتیاز</span>`;
+  document.getElementById('qScore').textContent=`امتیاز دور: ${toFa(quizState.score)}`;
+  document.getElementById('qFill').style.width=`${(quizState.index/quizState.questions.length)*100}%`;
+  document.getElementById('qText').textContent=q.text;
+  document.getElementById('qFeedback').textContent='';
+
+  const box=document.getElementById('qOptions');
+  box.innerHTML='';
+  q.shuffledOptions.forEach((opt,idx)=>{
+    const b=document.createElement('button');
+    b.className='opt'; b.textContent=opt;
+    b.onclick=()=>answerQuiz(idx);
+    box.appendChild(b);
+  });
+
+  timeLeft=30;
+  updateTimerUI();
+  questionTimer=setInterval(()=>{
+    timeLeft--;
+    updateTimerUI();
+    if(timeLeft<=0){
+      stopTimer();
+      timeUp();
+    }
+  },1000);
+}
+
+function updateTimerUI(){
+  const fill=document.getElementById('timerFill');
+  const txt=document.getElementById('timerText');
+  fill.style.width=`${(timeLeft/30)*100}%`;
+  fill.classList.toggle('danger',timeLeft<=10);
+  txt.textContent=`⏱ ${toFa(timeLeft)} ثانیه`;
+  txt.style.color=timeLeft<=10?'var(--red)':'var(--neon)';
+}
+
+function answerQuiz(idx){
+  if(!quizState) return;
+  stopTimer();
+  const q=quizState.questions[quizState.index];
+  const btns=document.querySelectorAll('#qOptions .opt');
+  btns.forEach(b=>b.disabled=true);
+
+  if(idx===q.shuffledAnswer){
+    btns[idx].classList.add('correct');
+    let pts=DIFF_POINTS[q.difficulty];
+    let bonus=timeLeft>=15?5:0;
+    quizState.score+=pts+bonus;
+    document.getElementById('qFeedback').style.color='var(--neon)';
+    document.getElementById('qFeedback').textContent=`✅ درست! +${toFa(pts)}${bonus?' (+۵ پاداش سرعت)':''} امتیاز`;
+  }else{
+    btns[idx].classList.add('wrong');
+    btns[q.shuffledAnswer].classList.add('correct');
+    document.getElementById('qFeedback').style.color='var(--red)';
+    document.getElementById('qFeedback').textContent='❌ اشتباه بود!';
+  }
+  document.getElementById('qScore').textContent=`امتیاز دور: ${toFa(quizState.score)}`;
+  setTimeout(()=>{
+    quizState.index++;
+    renderQuizQuestion();
+  },1200);
+}
+
+function timeUp(){
+  if(!quizState) return;
+  const q=quizState.questions[quizState.index];
+  const btns=document.querySelectorAll('#qOptions .opt');
+  btns.forEach(b=>b.disabled=true);
+  if(btns[q.shuffledAnswer]) btns[q.shuffledAnswer].classList.add('correct');
+  document.getElementById('qFeedback').style.color='var(--gold)';
+  document.getElementById('qFeedback').textContent='⏰ زمان تمام شد!';
+  setTimeout(()=>{
+    quizState.index++;
+    renderQuizQuestion();
+  },1200);
+}
+
+function finishQuiz(){
+  stopTimer();
+  const u=getCurrentUser();
+  const earned=quizState.score;
+  if(quizState.mode==='duel' && quizState.duelContext){
+    const dc=quizState.duelContext;
+    const winner=earned>=40?dc.p1:dc.p2;
+    setWinner(dc.round,dc.match,winner);
+  }else if(u){
+    u.score+=earned;
+  }
+  saveDB();
+  document.getElementById('quizBoard').classList.add('hidden');
+  document.getElementById('quizStatus').textContent=`🎉 پایان کوییز! ${toFa(earned)} امتیاز گرفتی.`;
+  toast(`🏁 کوییز تمام شد! ${toFa(earned)} امتیاز`);
+  renderHeaderUser();
+  quizState=null;
+}
+
+/* ========== جام حذفی ========== */
+function renderTournament(){
+  const box=document.getElementById('bracketContainer');
+  const u=getCurrentUser();
+  const controls=document.getElementById('tournamentControls');
+  controls.innerHTML=u?.role==='owner'?`<button class="btn btn-primary btn-sm" onclick="switchTab('owner')">ساخت / مدیریت جام</button>`:'';
+
+  if(!DB.tournament||!DB.tournament.rounds){box.innerHTML=`<p class="muted">جامی وجود ندارد.</p>`;return;}
+  const t=DB.tournament;
+  const roundNames=t.size===16?['یک‌هشتم','یک‌چهارم','نیمه‌نهایی','فینال']:t.size===8?['یک‌چهارم','نیمه‌نهایی','فینال']:['نیمه‌نهایی','فینال'];
+
+  box.innerHTML=`
+    <div class="muted" style="margin-bottom:10px">جام فعال: <b style="color:var(--gold)">${t.name}</b> ${t.champion?`— 👑 قهرمان: <b style="color:var(--neon)">${t.champion}</b>`:''}</div>
+    <div class="bracket-wrap"><div class="bracket">
+      ${t.rounds.map((round,rIdx)=>`
+        <div class="round-col">
+          <div class="round-title">${roundNames[rIdx]||'مرحله '+(rIdx+1)}</div>
+          ${round.map((m,mIdx)=>`
+            <div class="match-card">
+              <div class="team-row ${m.winner===m.p1?'winner':''}">
+                <span>${m.p1||'—'}</span>
+                ${u?.role==='owner'&&m.p1&&m.p2?`<button class="btn btn-ghost btn-sm" onclick="setWinner(${rIdx},${mIdx},'${m.p1}')">برد</button>`:''}
+              </div>
+              <div class="team-row ${m.winner===m.p2?'winner':''}">
+                <span>${m.p2||'—'}</span>
+                ${u?.role==='owner'&&m.p1&&m.p2?`<button class="btn btn-ghost btn-sm" onclick="setWinner(${rIdx},${mIdx},'${m.p2}')">برد</button>`:''}
+              </div>
+              ${m.winner?`<div style="font-size:11px;color:var(--neon);text-align:center">برنده: ${m.winner}</div>`:''}
+            </div>
+          `).join('')}
+        </div>
+      `).join('')}
+    </div></div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn btn-primary" onclick="simulateDuelFromBracket()">⚔️ شبیه‌سازی دوئل ۳ سوالی (۳۰ ثانیه‌ای)</button>
+    </div>`;
+}
+
+function setWinner(rIdx,mIdx,winner){
+  const t=DB.tournament;
+  const round=t.rounds[rIdx];
+  round[mIdx].winner=winner;
+  if(rIdx<t.rounds.length-1){
+    const nextMatchIdx=Math.floor(mIdx/2);
+    const nextRound=t.rounds[rIdx+1];
+    if(!nextRound[nextMatchIdx]) nextRound[nextMatchIdx]={p1:'',p2:'',winner:''};
+    if(mIdx%2===0) nextRound[nextMatchIdx].p1=winner;
+    else nextRound[nextMatchIdx].p2=winner;
+  }else{
+    t.champion=winner;
+    const u=DB.users.find(x=>x.username===winner);
+    if(u){u.wins+=1;u.score+=100;}
+  }
+  saveDB(); renderTournament(); renderHeaderUser(); toast('✅ برنده ثبت شد');
+}
+
+function simulateDuelFromBracket(){
+  const t=DB.tournament;
+  const u=getCurrentUser(); if(!u) return toast('اول وارد شو');
+  for(let r=0;r<t.rounds.length;r++){
+    for(let m=0;m<t.rounds[r].length;m++){
+      const match=t.rounds[r][m];
+      if(!match.winner&&match.p1&&match.p2){
+        const pool=[...DB.questions].sort(()=>Math.random()-.5).slice(0,3).map(shuffleOptions);
+        quizState={questions:pool,index:0,score:0,mode:'duel',duelContext:{round:r,match:m,p1:match.p1,p2:match.p2}};
+        switchTab('quiz');
+        document.getElementById('quizBoard').classList.remove('hidden');
+        document.getElementById('quizStatus').textContent=`⚔️ دوئل: ${match.p1} مقابل ${match.p2}`;
+        renderQuizQuestion();
+        return;
+      }
+    }
+  }
+  toast('همه مسابقات این جام برنده دارند!');
+}
+
+/* ========== جدول رده‌بندی ========== */
+function renderLeaderboard(){
+  const sorted=[...DB.users].sort((a,b)=>b.score-a.score);
+  document.getElementById('leaderBody').innerHTML=sorted.map((u,i)=>`
+    <tr>
+      <td>${toFa(i+1)}</td>
+      <td><b>${u.username}</b></td>
+      <td>${u.role==='owner'?'👑 مالک':'بازیکن'}</td>
+      <td style="color:var(--neon)">${toFa(u.score)}</td>
+      <td style="color:var(--gold)">${toFa(u.wins)}</td>
+    </tr>`).join('');
+}
+
+/* ========== پنل مالک ========== */
+function renderOwner(){renderOwnerQuestions();}
+
+function addQuestion(){
+  const text=document.getElementById('newQText').value.trim();
+  const opts=[0,1,2,3].map(i=>document.getElementById('newQOpt'+i).value.trim());
+  const ans=Number(document.getElementById('newQAns').value);
+  const diff=document.getElementById('newQDiff').value;
+  if(!text||opts.some(o=>!o)) return toast('متن سوال و هر ۴ گزینه را کامل کن');
+  DB.questions.push({id:Date.now(),text,options:opts,answer:ans,difficulty:diff});
+  saveDB();
+  ['newQText','newQOpt0','newQOpt1','newQOpt2','newQOpt3'].forEach(id=>document.getElementById(id).value='');
+  renderOwnerQuestions(); toast('✅ سوال اضافه شد');
+}
+
+function addBulkQuestions(){
+  const raw=document.getElementById('bulkQuestions').value.trim();
+  if(!raw) return toast('متنی وارد نکردی');
+  let added=0;
+  raw.split('\n').forEach((line,idx)=>{
+    const p=line.trim().split('|');
+    if(p.length>=7){
+      DB.questions.push({
+        id:Date.now()+idx,
+        text:p[0].trim(),
+        options:[p[1].trim(),p[2].trim(),p[3].trim(),p[4].trim()],
+        answer:Number(p[5])||0,
+        difficulty:DIFF_CODE[p[6].trim()]||'easy'
+      });
+      added++;
+    }
+  });
+  saveDB();
+  document.getElementById('bulkQuestions').value='';
+  renderOwnerQuestions();
+  toast(`✅ ${toFa(added)} سوال اضافه شد`);
+}
+
+function renderOwnerQuestions(){
+  const search=(document.getElementById('ownerSearch')?.value||'').trim();
+  const diff=document.getElementById('ownerDiffFilter')?.value||'all';
+  const list=DB.questions.filter(q=>
+    (diff==='all'||q.difficulty===diff) &&
+    (!search||q.text.includes(search))
+  );
+  document.getElementById('ownerQCount').textContent=toFa(DB.questions.length);
+  document.getElementById('ownerQList').innerHTML=list.map(q=>`
+    <div style="padding:8px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <span style="font-size:13px">${q.text} <span class="diff-tag diff-${q.difficulty}">${DIFF_FA[q.difficulty]}</span></span>
+      <button class="btn btn-danger btn-sm" onclick="deleteQuestion(${q.id})">حذف</button>
+    </div>`).join('')||'<p class="muted">سوالی یافت نشد.</p>';
+}
+
+function deleteQuestion(id){
+  DB.questions=DB.questions.filter(q=>q.id!==id);
+  saveDB(); renderOwnerQuestions(); toast('🗑️ حذف شد');
+}
+
+function addScheduledRound(){
+  const title=document.getElementById('roundTitle').value.trim();
+  const diff=document.getElementById('roundStartDiff').value;
+  const count=Number(document.getElementById('roundCount').value);
+  const mins=Number(document.getElementById('roundMinutes').value)||15;
+  if(!title) return toast('عنوان دور را وارد کن');
+  DB.schedule.push({id:Date.now(),title,startDiff:diff,count,startAt:Date.now()+mins*60000});
+  saveDB();
+  document.getElementById('roundTitle').value='';
+  toast('⏰ به برنامه اضافه شد');
+}
+
+function createTournament(){
+  const name=document.getElementById('cupName').value.trim()||'جام جدید';
+  const size=Number(document.getElementById('cupSize').value);
+  const players=document.getElementById('cupPlayers').value.split('،').join(',').split(',').map(s=>s.trim()).filter(Boolean);
+  if(players.length!==size) return toast(`باید دقیقاً ${toFa(size)} بازیکن وارد کنی`);
+  const firstRound=[];
+  for(let i=0;i<size;i+=2) firstRound.push({p1:players[i],p2:players[i+1],winner:''});
+  const rounds=[firstRound];
+  let count=size/2;
+  while(count>1){
+    const next=[];
+    for(let i=0;i<count;i+=2) next.push({p1:'',p2:'',winner:''});
+    rounds.push(next); count/=2;
+  }
+  DB.tournament={name,size,rounds,champion:''};
+  saveDB(); toast('🏆 جام جدید ساخته شد'); switchTab('tournament');
+}
+
+function changeOwnerPass(){
+  const np=document.getElementById('newOwnerPass').value.trim();
+  if(np.length<3) return toast('رمز حداقل ۳ کاراکتر');
+  const owner=DB.users.find(u=>u.role==='owner');
+  owner.password=np; saveDB();
+  document.getElementById('newOwnerPass').value='';
+  toast('🔑 رمز مالک عوض شد');
+}
+
+function exportData(){
+  const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='gaming-exam-backup.json';
+  a.click();
+  toast('📤 فایل پشتیبان دانلود شد');
+}
+
+function resetAllData(){
+  if(!confirm('مطمئنی؟ همه داده‌ها به حالت ۲۰۰ سوال پیش‌فرض برمی‌گردد.')) return;
+  localStorage.removeItem(DB_KEY);
+  DB=loadDB(); renderAll(); switchTab('auth'); toast('♻️ ریست شد');
+}
+
+/* ========== راه‌اندازی ========== */
+function renderAll(){
+  renderHeaderUser(); renderNav();
+  if(activeTab==='home') renderHome();
+  if(activeTab==='leaderboard') renderLeaderboard();
+  if(activeTab==='tournament') renderTournament();
+  if(activeTab==='owner') renderOwner();
+}
+
+window.onload=()=>{
+  const u=getCurrentUser();
+  activeTab=u?'home':'auth';
+  renderAll();
+  switchTab(activeTab);
+  setInterval(()=>{if(activeTab==='home') renderHome();},1000);
+};
+</script>
+</body>
+</html>
