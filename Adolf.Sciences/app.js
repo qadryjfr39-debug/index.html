@@ -236,6 +236,14 @@
     $("#bestMetric").textContent = best === null ? "—" : `${fa(best)}٪`;
     $("#totalMetric").textContent = fa(questionBank.length);
     $("#bankCountTop").textContent = fa(questionBank.length);
+    const badges = [];
+    if (history.length >= 1) badges.push("◈ اولین آزمون");
+    if (history.length >= 5) badges.push("⌁ پنج آزمون");
+    if (history.some((item) => item.score >= 90)) badges.push("✦ دقت ۹۰٪+");
+    if (history.some((item) => item.correct >= 20)) badges.push("⬡ دانشمند پرتلاش");
+    if (readFavorites().size >= 10) badges.push("★ کلکسیونر سؤال");
+    const badgeHost = $("#achievementBadges");
+    if (badgeHost) badgeHost.innerHTML = badges.length ? badges.map((label) => `<span>${label}</span>`).join("") : "<span>هنوز دستاوردی باز نشده؛ اولین آزمون را شروع کن.</span>";
   }
 
   function randomItems(items, count) {
@@ -603,6 +611,14 @@
       applyTheme();
     });
     $("#quickStart").addEventListener("click", () => startExam({ subject: "همه", chapter: "همه", level: "همه", count: 10, duration: 10, order: "random" }));
+    $("#challengeStart").addEventListener("click", () => {
+      const day = new Date();
+      const chapters = ["فصل ۱", "فصل ۲", "فصل ۳", "فصل ۴", "فصل ۵", "فصل ۶", "فصل ۷", "فصل ۸"];
+      const index = (day.getFullYear() * 366 + Math.floor((day - new Date(day.getFullYear(), 0, 0)) / 86400000)) % chapters.length;
+      const chapter = chapters[index];
+      const subject = index < 3 ? "شیمی" : "زیست‌شناسی";
+      startExam({ subject, chapter, level: "همه", count: 15, duration: 15, order: "random", practiceMode: false });
+    });
     $("#recommendedStart").addEventListener("click", () => startExam({ subject: "همه", chapter: "همه", level: "همه", count: 10, duration: 10, order: "random" }));
     $("#builderForm").addEventListener("submit", (event) => {
       event.preventDefault();
