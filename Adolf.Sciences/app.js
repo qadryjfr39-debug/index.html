@@ -166,13 +166,21 @@
         });
         groups.push(group);
       });
-      // Keep every curriculum concept represented while meeting the exact 2,500-question target per subject.
-      const balanced = groups.flatMap((group) => group.slice(0, 65));
-      for (let i = 0; i < 30; i++) balanced.push(groups[i][65]);
+      // Distribute exactly 4,125 question records across the subject concepts.
+      const basePerConcept = Math.floor(4125 / groups.length);
+      const extraConcepts = 4125 % groups.length;
+      const balanced = groups.flatMap((group) => group.slice(0, basePerConcept));
+      for (let i = 0; i < extraConcepts; i++) {
+        if (!groups[i][basePerConcept]) throw new Error("قالب کافی برای تکمیل بانک سؤال وجود ندارد.");
+        balanced.push(groups[i][basePerConcept]);
+      }
+      if (balanced.length !== 4125) throw new Error("تعداد سؤالات هر حوزه با مقدار هدف برابر نیست.");
       allBySubject[subject] = balanced;
     }
     const combined = [...allBySubject["شیمی"], ...allBySubject["زیست‌شناسی"]];
-    return seededShuffle(combined, `Adolf.Sciences|5000|${new Date().getFullYear()}`);
+    if (combined.length !== 8250) throw new Error("بانک باید دقیقاً ۸۲۵۰ سؤال داشته باشد.");
+    if (new Set(combined.map((question) => question.id)).size !== combined.length) throw new Error("شناسهٔ تکراری در بانک سؤال پیدا شد.");
+    return seededShuffle(combined, `Adolf.Sciences|8250|${new Date().getFullYear()}`);
   }
 
   function showToast(message) {
@@ -427,7 +435,7 @@
       correct, wrong, blank, score,
       elapsed,
       duration: latestSettings.duration,
-      items: activeExam.questions.map((question, index) => ({ id: question.id, selected: activeExam.answers[index] }))
+      items: activeExam.questions.map((question, index) => ({ id: question.id, selected: activeExam.answers[index], options: question.options, correctIndex: question.correctIndex }))
     };
     latestResult = { record, questions: activeExam.questions, answers: [...activeExam.answers] };
     const history = readHistory();
@@ -570,7 +578,10 @@
     $$('[data-history]', $("#historyList")).forEach((button) => button.addEventListener("click", () => {
       const record = history.find((item) => item.id === button.dataset.history);
       if (!record || !record.items) return;
-      const questions = record.items.map((item) => questionBank.find((q) => q.id === item.id)).filter(Boolean);
+      const questions = record.items.map((item) => {
+        const original = questionBank.find((q) => q.id === item.id);
+        return original ? { ...original, ...(Array.isArray(item.options) ? { options: item.options, correctIndex: item.correctIndex } : {}) } : null;
+      }).filter(Boolean);
       const answers = record.items.map((item) => item.selected);
       if (!questions.length) {
         showToast("جزئیات این آزمون در دسترس نیست.");
