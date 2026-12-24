@@ -1,0 +1,27 @@
+{
+  "name": "Adolf.Sciences",
+  "version": "2.0.0",
+  "grade": 8,
+  "subjects": {
+    "شیمی": 4125,
+    "زیست‌شناسی": 4125
+  },
+  "question_count": 8250,
+  "seed_concepts": 126,
+  "templates_per_concept": 66,
+  "format": "static-site",
+  "storage": "localStorage",
+  "features": [
+    "timed-exams",
+    "practice-mode",
+    "instant-feedback",
+    "question-bookmarks",
+    "daily-challenge",
+    "achievements",
+    "progress-chart",
+    "keyboard-shortcuts",
+    "history-export",
+    "printable-report"
+  ],
+  "updated_at": "2026-12-24"
+}
