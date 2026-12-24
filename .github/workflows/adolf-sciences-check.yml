@@ -30,7 +30,9 @@ jobs:
           const fs = require("node:fs");
           const assert = require("node:assert/strict");
           const source = fs.readFileSync("Adolf.Sciences/questions.js", "utf8");
-          const seeds = JSON.parse(source.replace(/^window\\.QUESTION_SEEDS\\s*=\\s*/, "").replace(/;\\s*$/, ""));
+          const prefix = "window.QUESTION_SEEDS = ";
+          assert.ok(source.startsWith(prefix), "Question seed file prefix is missing");
+          const seeds = JSON.parse(source.slice(prefix.length).trim().replace(/;$/, ""));
           assert.equal(seeds.length, 126, "Expected 126 core concepts");
           assert.equal(seeds.filter(q => q.subject === "شیمی").length, 63);
           assert.equal(seeds.filter(q => q.subject === "زیست‌شناسی").length, 63);
@@ -40,7 +42,7 @@ jobs:
             assert.equal(bankCount, 4125);
           }
           const app = fs.readFileSync("Adolf.Sciences/app.js", "utf8");
-          assert.match(app, /combined\\.length !== 8250/);
+          assert.ok(app.includes("combined.length !== 8250"));
           assert.match(app, /extraDirectTemplates/);
           assert.match(app, /extraScenarioTemplates/);
           assert.match(app, /extraReverseTemplates/);
