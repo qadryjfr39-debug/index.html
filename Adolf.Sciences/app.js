@@ -75,8 +75,11 @@
   ];
 
 
-  directTemplates.push("در کدام گزینه، تعریف علمی زیر به‌درستی نام‌گذاری شده است؟ «{definition}»","این تعریف در کدام کارت مفهومی قرار می‌گیرد؟ «{definition}»");
-  scenarioTemplates.push(
+  const extraDirectTemplates = [
+    "در کدام گزینه، تعریف علمی زیر به‌درستی نام‌گذاری شده است؟ «{definition}»",
+    "این تعریف در کدام کارت مفهومی قرار می‌گیرد؟ «{definition}»"
+  ];
+  const extraScenarioTemplates = [
     "در یک گزارش علمی آمده است: {scenario} کدام مفهوم را باید در عنوان گزارش نوشت؟",
     "کدام اصطلاح، موقعیت مشاهده‌شده را توضیح می‌دهد؟ {scenario}",
     "برای پاسخ به پرسش «چه اتفاقی افتاده است؟» در این نمونه، کدام گزینه دقیق‌تر است؟ {scenario}",
@@ -87,8 +90,8 @@
     "برای طبقه‌بندی این مشاهده در دفتر علوم، کدام عنوان مناسب است؟ {scenario}",
     "اگر قرار باشد این مشاهده را در یک واژهٔ علمی خلاصه کنیم، چه گزینه‌ای درست است؟ {scenario}",
     "کدام مفهوم در پسِ این نمونهٔ روزمره قرار دارد؟ {scenario}"
-  );
-  reverseTemplates.push(
+  ];
+  const extraReverseTemplates = [
     "کدام گزینه برای نوشتن در واژه‌نامهٔ درس، تعریف درست «{term}» است؟",
     "در یک آزمون مفهومی، توضیح دقیق «{term}» کدام است؟",
     "کدام عبارت، مرز مفهومی «{term}» را درست نشان می‌دهد؟",
@@ -99,7 +102,7 @@
     "کدام توصیف، ویژگی کلیدی «{term}» را بدون اشتباه بیان می‌کند؟",
     "برای معرفی مفهوم «{term}» به هم‌کلاسی، کدام تعریف درست است؟",
     "کدام عبارت علمی با عنوان «{term}» تطابق دارد؟"
-  );
+  ];
 
   function seededShuffle(input, seed) {
     const arr = [...input];
@@ -136,9 +139,11 @@
         const pool = subjectPools.get(`${fact.subject}|${fact.chapter}`) || facts;
         const pos = pool.indexOf(fact);
         const distractors = [3, 7, 11].map((shift) => pool[(pos + shift) % pool.length]);
-        const templates = [...directTemplates, ...scenarioTemplates, ...reverseTemplates];
+        const legacyTemplateCount = directTemplates.length + scenarioTemplates.length + reverseTemplates.length;
+        const extraReverseStart = legacyTemplateCount + extraDirectTemplates.length + extraScenarioTemplates.length;
+        const templates = [...directTemplates, ...scenarioTemplates, ...reverseTemplates, ...extraDirectTemplates, ...extraScenarioTemplates, ...extraReverseTemplates];
         const group = templates.map((template, variantIndex) => {
-          const reverse = variantIndex >= directTemplates.length + scenarioTemplates.length;
+          const reverse = (variantIndex >= directTemplates.length + scenarioTemplates.length && variantIndex < legacyTemplateCount) || variantIndex >= extraReverseStart;
           const prompt = template
             .replaceAll("{definition}", fact.definition)
             .replaceAll("{chapterTitle}", fact.chapterTitle)
