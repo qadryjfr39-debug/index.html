@@ -252,6 +252,13 @@
     if (readFavorites().size >= 10) badges.push("★ کلکسیونر سؤال");
     const badgeHost = $("#achievementBadges");
     if (badgeHost) badgeHost.innerHTML = badges.length ? badges.map((label) => `<span>${label}</span>`).join("") : "<span>هنوز دستاوردی باز نشده؛ اولین آزمون را شروع کن.</span>";
+    const today = new Date();
+    const chapterNames = ["فصل ۱", "فصل ۲", "فصل ۳", "فصل ۴", "فصل ۵", "فصل ۶", "فصل ۷", "فصل ۸"];
+    const dayIndex = (today.getFullYear() * 366 + Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 86400000)) % chapterNames.length;
+    const focus = chapterNames[dayIndex];
+    const focusSubject = dayIndex < 3 ? "شیمی" : "زیست‌شناسی";
+    if ($("#todayMissionTitle")) $("#todayMissionTitle").textContent = `ماموریت امروز: ${focusSubject} · ${focus}`;
+    if ($("#todayMissionCopy")) $("#todayMissionCopy").textContent = "۱۵ سؤال از یک فصل مشخص؛ با زمان ۱۵ دقیقه و کارنامهٔ تحلیلی.";
   }
 
   function randomItems(items, count) {
@@ -492,13 +499,14 @@
 
   function getFilteredBank() {
     const filters = currentBankFilters();
+    const favorites = showFavoritesOnly ? readFavorites() : null;
     return questionBank.filter((question) => {
       const matchesSearch = !filters.search ||
         question.question.toLocaleLowerCase("fa").includes(filters.search) ||
         question.concept.toLocaleLowerCase("fa").includes(filters.search) ||
         question.chapterTitle.toLocaleLowerCase("fa").includes(filters.search);
       return matchesSearch &&
-        (!showFavoritesOnly || readFavorites().has(question.id)) &&
+        (!favorites || favorites.has(question.id)) &&
         (filters.subject === "همه" || question.subject === filters.subject) &&
         (filters.chapter === "همه" || question.chapter === filters.chapter) &&
         (filters.level === "همه" || question.level === filters.level);
@@ -512,6 +520,7 @@
     const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
     bankPage = Math.min(bankPage, pageCount);
     const visible = filtered.slice((bankPage - 1) * pageSize, bankPage * pageSize);
+    const favoriteIds = readFavorites();
     $("#bankResultCount").textContent = `${fa(filtered.length)} سؤال ${showFavoritesOnly ? "نشان‌شده" : "پیدا شد"}`;
     const favoritesToggle = $("#bankFavoritesToggle");
     if (favoritesToggle) { favoritesToggle.classList.toggle("active", showFavoritesOnly); favoritesToggle.textContent = showFavoritesOnly ? "★ نمایش همهٔ سؤالات" : `☆ نشان‌شده‌ها (${fa(readFavorites().size)})`; }
@@ -519,7 +528,7 @@
       <article class="bank-item" data-id="${question.id}">
         <div class="bank-item-top"><span class="bank-badge ${question.subject === "زیست‌شناسی" ? "bio" : ""}">${question.subject}</span><span class="bank-badge">${question.chapter}</span><span class="bank-badge level">${question.level}</span></div>
         <h3>${escapeHtml(question.question)}</h3>
-        <div class="bank-item-actions"><small>${escapeHtml(question.concept)}</small><div class="bank-action-buttons"><button class="reveal-answer" data-reveal="${question.id}">نمایش پاسخ و توضیح +</button><button class="favorite-button ${readFavorites().has(question.id) ? "saved" : ""}" data-favorite="${question.id}">${readFavorites().has(question.id) ? "★ ذخیره‌شده" : "☆ ذخیره"}</button></div></div>
+        <div class="bank-item-actions"><small>${escapeHtml(question.concept)}</small><div class="bank-action-buttons"><button class="reveal-answer" data-reveal="${question.id}">نمایش پاسخ و توضیح +</button><button class="favorite-button ${favoriteIds.has(question.id) ? "saved" : ""}" data-favorite="${question.id}">${favoriteIds.has(question.id) ? "★ ذخیره‌شده" : "☆ ذخیره"}</button></div></div>
         <div class="bank-answer"><b>پاسخ صحیح: ${escapeHtml(question.options[question.correctIndex])}</b><p>${escapeHtml(question.explanation)}</p></div>
       </article>`).join("") : `<div class="history-empty">سؤالی با این فیلترها پیدا نشد. فیلترها را تغییر بده.</div>`;
     $$('[data-reveal]', $("#bankList")).forEach((button) => {
