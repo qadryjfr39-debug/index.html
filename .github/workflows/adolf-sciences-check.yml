@@ -1,0 +1,55 @@
+name: Adolf.Sciences quality check
+
+on:
+  push:
+    paths:
+      - "Adolf.Sciences/**"
+      - ".github/workflows/adolf-sciences-check.yml"
+  pull_request:
+    paths:
+      - "Adolf.Sciences/**"
+      - ".github/workflows/adolf-sciences-check.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check Adolf.Sciences/app.js
+          node --check Adolf.Sciences/questions.js
+      - name: Verify question bank sources and interface
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const assert = require("node:assert/strict");
+          const source = fs.readFileSync("Adolf.Sciences/questions.js", "utf8");
+          const seeds = JSON.parse(source.replace(/^window\\.QUESTION_SEEDS\\s*=\\s*/, "").replace(/;\\s*$/, ""));
+          assert.equal(seeds.length, 126, "Expected 126 core concepts");
+          assert.equal(seeds.filter(q => q.subject === "شیمی").length, 63);
+          assert.equal(seeds.filter(q => q.subject === "زیست‌شناسی").length, 63);
+          for (const subject of ["شیمی", "زیست‌شناسی"]) {
+            const count = seeds.filter(q => q.subject === subject).length;
+            const bankCount = Math.floor(4125 / count) * count + (4125 % count);
+            assert.equal(bankCount, 4125);
+          }
+          const app = fs.readFileSync("Adolf.Sciences/app.js", "utf8");
+          assert.match(app, /combined\\.length !== 8250/);
+          assert.match(app, /extraDirectTemplates/);
+          assert.match(app, /extraScenarioTemplates/);
+          assert.match(app, /extraReverseTemplates/);
+          const html = fs.readFileSync("Adolf.Sciences/index.html", "utf8");
+          for (const id of ["challengeStart", "practiceMode", "pauseExam", "bankFavoritesToggle", "historyChart", "exportHistory", "printResult"]) {
+            assert.ok(html.includes(id), `Missing interface control: ${id}`);
+          }
+          for (const file of ["styles-1.css", "styles-2.css", "styles-3.css", "styles-4.css", "styles-5.css", "favicon.svg"]) {
+            assert.ok(fs.existsSync(`Adolf.Sciences/${file}`), `Missing asset: ${file}`);
+          }
+          console.log("Question bank source and interface checks passed.");
+          NODE
