@@ -9,7 +9,8 @@
   }[char]));
   const STORAGE = {
     theme: "adolf-sciences-theme-v1",
-    history: "adolf-sciences-history-v1"
+    history: "adolf-sciences-history-v1",
+    favorites: "adolf-sciences-favorites-v1"
   };
   const labels = ["الف", "ب", "ج", "د"];
   const levels = ["آسان", "متوسط", "دشوار"];
@@ -19,6 +20,7 @@
   let latestResult = null;
   let latestSettings = { subject: "همه", chapter: "همه", level: "همه", count: 10, duration: 10, order: "random" };
   let bankPage = 1;
+  let showFavoritesOnly = false;
   let toastTimer = null;
 
   const directTemplates = [
@@ -71,6 +73,33 @@
     "کدام توضیح، معنای «{term}» را کامل و دقیق می‌رساند؟",
     "در یک آزمون مفهومی، کدام تعریف برای «{term}» باید انتخاب شود؟"
   ];
+
+
+  directTemplates.push("در کدام گزینه، تعریف علمی زیر به‌درستی نام‌گذاری شده است؟ «{definition}»","این تعریف در کدام کارت مفهومی قرار می‌گیرد؟ «{definition}»");
+  scenarioTemplates.push(
+    "در یک گزارش علمی آمده است: {scenario} کدام مفهوم را باید در عنوان گزارش نوشت؟",
+    "کدام اصطلاح، موقعیت مشاهده‌شده را توضیح می‌دهد؟ {scenario}",
+    "برای پاسخ به پرسش «چه اتفاقی افتاده است؟» در این نمونه، کدام گزینه دقیق‌تر است؟ {scenario}",
+    "در تصویر یا شرح یک آزمایش، این وضعیت دیده می‌شود: {scenario} نام علمی آن چیست؟",
+    "یک گروه پژوهشی این پدیده را ثبت کرده است: {scenario} کدام مفهوم در مرکز بررسی آن قرار دارد؟",
+    "کدام گزینه، ارتباط این مثال با درس علوم را درست مشخص می‌کند؟ {scenario}",
+    "در یک مسئلهٔ کاربردی، چنین وضعیتی رخ می‌دهد: {scenario} کدام اصطلاح با آن ارتباط مستقیم دارد؟",
+    "برای طبقه‌بندی این مشاهده در دفتر علوم، کدام عنوان مناسب است؟ {scenario}",
+    "اگر قرار باشد این مشاهده را در یک واژهٔ علمی خلاصه کنیم، چه گزینه‌ای درست است؟ {scenario}",
+    "کدام مفهوم در پسِ این نمونهٔ روزمره قرار دارد؟ {scenario}"
+  );
+  reverseTemplates.push(
+    "کدام گزینه برای نوشتن در واژه‌نامهٔ درس، تعریف درست «{term}» است؟",
+    "در یک آزمون مفهومی، توضیح دقیق «{term}» کدام است؟",
+    "کدام عبارت، مرز مفهومی «{term}» را درست نشان می‌دهد؟",
+    "برای تشخیص «{term}» از مفاهیم نزدیک، کدام تعریف را انتخاب می‌کنید؟",
+    "کدام جمله را می‌توان به‌عنوان توضیح کتابی «{term}» ثبت کرد؟",
+    "در میان عبارت‌های زیر، کدام مورد تعریف «{term}» است؟",
+    "اگر دانش‌آموزی دربارهٔ «{term}» یادداشت بردارد، کدام جمله دقیق‌تر است؟",
+    "کدام توصیف، ویژگی کلیدی «{term}» را بدون اشتباه بیان می‌کند؟",
+    "برای معرفی مفهوم «{term}» به هم‌کلاسی، کدام تعریف درست است؟",
+    "کدام عبارت علمی با عنوان «{term}» تطابق دارد؟"
+  );
 
   function seededShuffle(input, seed) {
     const arr = [...input];
@@ -138,8 +167,8 @@
         groups.push(group);
       });
       // Keep every curriculum concept represented while meeting the exact 2,500-question target per subject.
-      const balanced = groups.flatMap((group) => group.slice(0, 39));
-      for (let i = 0; i < 43; i++) balanced.push(groups[i][39]);
+      const balanced = groups.flatMap((group) => group.slice(0, 65));
+      for (let i = 0; i < 30; i++) balanced.push(groups[i][65]);
       allBySubject[subject] = balanced;
     }
     const combined = [...allBySubject["شیمی"], ...allBySubject["زیست‌شناسی"]];
@@ -167,6 +196,20 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (name === "history") renderHistory();
     if (name === "bank") renderBank();
+  }
+
+  function readFavorites() {
+    try { const value = JSON.parse(localStorage.getItem(STORAGE.favorites) || "[]"); return new Set(Array.isArray(value) ? value : []); }
+    catch { return new Set(); }
+  }
+  function saveFavorites(favorites) {
+    try { localStorage.setItem(STORAGE.favorites, JSON.stringify([...favorites])); }
+    catch { showToast("ذخیرهٔ نشان‌شده‌ها ناموفق بود."); }
+  }
+  function toggleFavorite(id) {
+    const favorites = readFavorites();
+    if (favorites.has(id)) { favorites.delete(id); saveFavorites(favorites); return false; }
+    favorites.add(id); saveFavorites(favorites); return true;
   }
 
   function readHistory() {
@@ -226,6 +269,10 @@
     } else {
       available = randomItems(available, count);
     }
+    available = available.map((question) => {
+      const order = randomItems([0, 1, 2, 3], 4);
+      return { ...question, options: order.map((index) => question.options[index]), correctIndex: order.indexOf(question.correctIndex) };
+    });
     latestSettings = { ...merged, count, duration: Number(merged.duration) || 10 };
     activeExam = {
       questions: available,
@@ -234,6 +281,8 @@
       current: 0,
       totalSeconds: latestSettings.duration * 60,
       remaining: latestSettings.duration * 60,
+      paused: false,
+      practiceMode: merged.practiceMode === true,
       startedAt: Date.now(),
       timerId: null,
       allowMark: merged.allowMark !== false,
@@ -242,7 +291,7 @@
     $("#examNavigator").style.display = activeExam.showNavigator ? "" : "none";
     const subjectLabel = merged.subject === "همه" ? "ترکیبی" : merged.subject;
     $("#examName").textContent = merged.chapter === "همه" ? `آزمون ${subjectLabel} علوم` : `آزمون ${merged.chapter}`;
-    $("#examMeta").textContent = `${subjectLabel} · ${fa(count)} پرسش · ${fa(latestSettings.duration)} دقیقه`;
+    $("#examMeta").textContent = `${subjectLabel} · ${fa(count)} پرسش · ${fa(latestSettings.duration)} دقیقه${activeExam.practiceMode ? " · تمرین آموزشی" : ""}`;
     renderQuestion();
     showView("exam");
     startTimer();
@@ -274,7 +323,7 @@
     clearInterval(activeExam.timerId);
     updateTimer();
     activeExam.timerId = setInterval(() => {
-      if (!activeExam) return;
+      if (!activeExam || activeExam.paused) return;
       activeExam.remaining -= 1;
       updateTimer();
       if (activeExam.remaining <= 0) finishExam(true);
@@ -302,6 +351,13 @@
     $("#questionText").textContent = question.question;
     $("#progressText").textContent = `سؤال ${fa(index + 1)} از ${fa(total)}`;
     $("#examProgressBar").style.width = `${((index + 1) / total) * 100}%`;
+    const feedback = $("#practiceFeedback");
+    if (activeExam.practiceMode && activeExam.answers[index] !== null) {
+      const picked = activeExam.answers[index];
+      const correct = picked === question.correctIndex;
+      feedback.className = `practice-feedback visible ${correct ? "is-correct" : "is-wrong"}`;
+      feedback.innerHTML = `<b>${correct ? "✓ پاسخ درست است" : "✕ این پاسخ درست نیست"}</b><span>پاسخ صحیح: ${escapeHtml(question.options[question.correctIndex])}</span><p>${escapeHtml(question.explanation)}</p>`;
+    } else { feedback.className = "practice-feedback"; feedback.innerHTML = ""; }
     $("#optionsList").innerHTML = question.options.map((option, optionIndex) => `
       <button class="option-item ${activeExam.answers[index] === optionIndex ? "selected" : ""}" data-option="${optionIndex}" aria-pressed="${activeExam.answers[index] === optionIndex}">
         <span class="option-letter">${labels[optionIndex]}</span>
@@ -426,6 +482,7 @@
         question.concept.toLocaleLowerCase("fa").includes(filters.search) ||
         question.chapterTitle.toLocaleLowerCase("fa").includes(filters.search);
       return matchesSearch &&
+        (!showFavoritesOnly || readFavorites().has(question.id)) &&
         (filters.subject === "همه" || question.subject === filters.subject) &&
         (filters.chapter === "همه" || question.chapter === filters.chapter) &&
         (filters.level === "همه" || question.level === filters.level);
@@ -439,12 +496,14 @@
     const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
     bankPage = Math.min(bankPage, pageCount);
     const visible = filtered.slice((bankPage - 1) * pageSize, bankPage * pageSize);
-    $("#bankResultCount").textContent = `${fa(filtered.length)} سؤال پیدا شد`;
+    $("#bankResultCount").textContent = `${fa(filtered.length)} سؤال ${showFavoritesOnly ? "نشان‌شده" : "پیدا شد"}`;
+    const favoritesToggle = $("#bankFavoritesToggle");
+    if (favoritesToggle) { favoritesToggle.classList.toggle("active", showFavoritesOnly); favoritesToggle.textContent = showFavoritesOnly ? "★ نمایش همهٔ سؤالات" : `☆ نشان‌شده‌ها (${fa(readFavorites().size)})`; }
     $("#bankList").innerHTML = visible.length ? visible.map((question) => `
       <article class="bank-item" data-id="${question.id}">
         <div class="bank-item-top"><span class="bank-badge ${question.subject === "زیست‌شناسی" ? "bio" : ""}">${question.subject}</span><span class="bank-badge">${question.chapter}</span><span class="bank-badge level">${question.level}</span></div>
         <h3>${escapeHtml(question.question)}</h3>
-        <div class="bank-item-actions"><small>${escapeHtml(question.concept)}</small><button class="reveal-answer" data-reveal="${question.id}">نمایش پاسخ و توضیح +</button></div>
+        <div class="bank-item-actions"><small>${escapeHtml(question.concept)}</small><div class="bank-action-buttons"><button class="reveal-answer" data-reveal="${question.id}">نمایش پاسخ و توضیح +</button><button class="favorite-button ${readFavorites().has(question.id) ? "saved" : ""}" data-favorite="${question.id}">${readFavorites().has(question.id) ? "★ ذخیره‌شده" : "☆ ذخیره"}</button></div></div>
         <div class="bank-answer"><b>پاسخ صحیح: ${escapeHtml(question.options[question.correctIndex])}</b><p>${escapeHtml(question.explanation)}</p></div>
       </article>`).join("") : `<div class="history-empty">سؤالی با این فیلترها پیدا نشد. فیلترها را تغییر بده.</div>`;
     $$('[data-reveal]', $("#bankList")).forEach((button) => {
@@ -461,10 +520,24 @@
         return `<button class="page-btn ${bankPage === page ? "active" : ""}" data-page="${page}">${fa(page)}</button>`;
       }).join("") +
       `<button class="page-btn" data-page="${bankPage + 1}" ${bankPage === pageCount ? "disabled" : ""}>›</button>`;
+    $$('[data-favorite]', $("#bankList")).forEach((button) => button.addEventListener("click", () => {
+      const saved = toggleFavorite(button.dataset.favorite);
+      showToast(saved ? "سؤال به نشان‌شده‌ها اضافه شد." : "سؤال از نشان‌شده‌ها حذف شد.");
+      renderBank();
+    }));
     $$('[data-page]', $("#bankPagination")).forEach((button) => button.addEventListener("click", () => {
       bankPage = Number(button.dataset.page);
       renderBank();
     }));
+  }
+
+  function exportHistory() {
+    const history = readHistory();
+    if (!history.length) return showToast("هنوز سابقه‌ای برای خروجی گرفتن وجود ندارد.");
+    const blob = new Blob([JSON.stringify(history, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a"); link.href = url; link.download = "adolf-sciences-history.json"; link.click();
+    URL.revokeObjectURL(url); showToast("فایل سوابق آماده شد.");
   }
 
   function renderHistory() {
@@ -476,6 +549,11 @@
       <article class="history-metric"><small>تعداد آزمون‌ها</small><strong>${fa(total)}</strong></article>
       <article class="history-metric"><small>میانگین درصد</small><strong>${total ? `${fa(average)}٪` : "—"}</strong></article>
       <article class="history-metric"><small>بهترین نتیجه</small><strong>${total ? `${fa(best)}٪` : "—"}</strong></article>`;
+    const chart = $("#historyChart");
+    if (chart) {
+      const recent = history.slice(0, 7).reverse();
+      chart.innerHTML = recent.length ? recent.map((item) => `<div class="history-bar-wrap"><span>${fa(item.score)}٪</span><i style="height:${Math.max(4, item.score)}%"></i><small>${new Date(item.date).toLocaleDateString("fa-IR", { day: "numeric", month: "short" })}</small></div>`).join("") : `<p class="history-empty">بعد از اولین آزمون، نمودار پیشرفت اینجا نمایش داده می‌شود.</p>`;
+    }
     $("#historyList").innerHTML = total ? history.map((item) => `
       <button class="history-row" data-history="${item.id}">
         <span><strong>${escapeHtml(item.title || "آزمون علوم")}</strong><small>${new Date(item.date).toLocaleString("fa-IR")}</small></span>
@@ -511,6 +589,13 @@
 
   function bindEvents() {
     $$('[data-view]').forEach((button) => button.addEventListener("click", () => showView(button.dataset.view)));
+    document.addEventListener("keydown", (event) => {
+      if (!activeExam || event.altKey || event.ctrlKey || event.metaKey || ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
+      if (["1", "2", "3", "4"].includes(event.key)) { activeExam.answers[activeExam.current] = Number(event.key) - 1; renderQuestion(); }
+      else if (event.key === "ArrowLeft" && activeExam.current < activeExam.questions.length - 1) { activeExam.current++; renderQuestion(); }
+      else if (event.key === "ArrowRight" && activeExam.current > 0) { activeExam.current--; renderQuestion(); }
+      else if (event.key.toLowerCase() === "m" && activeExam.allowMark) { activeExam.marked[activeExam.current] = !activeExam.marked[activeExam.current]; renderQuestion(); }
+    });
     $("#menuToggle").addEventListener("click", () => $("#sidebar").classList.toggle("open"));
     $("#themeToggle").addEventListener("click", () => {
       document.body.classList.toggle("light");
@@ -529,7 +614,8 @@
         duration: Number($("#builderDuration").value),
         order: $("#builderOrder").value,
         showNavigator: $("#showNavigator").checked,
-        allowMark: $("#allowMark").checked
+        allowMark: $("#allowMark").checked,
+        practiceMode: $("#practiceMode").checked
       });
     });
     $$('[data-subject-shortcut]').forEach((button) => button.addEventListener("click", () => openBuilderFor(button.dataset.subjectShortcut)));
@@ -557,6 +643,16 @@
       showToast("پاسخ این سؤال پاک شد.");
     });
     $("#finishExam").addEventListener("click", () => finishExam(false));
+    $("#pauseExam").addEventListener("click", () => {
+      if (!activeExam) return;
+      activeExam.paused = !activeExam.paused;
+      $("#pauseExam").textContent = activeExam.paused ? "ادامهٔ آزمون" : "مکث";
+      $(".timer-status").innerHTML = activeExam.paused ? "◼ زمان متوقف است" : "<i></i> آزمون در حال اجرا";
+      showToast(activeExam.paused ? "زمان آزمون متوقف شد." : "زمان آزمون ادامه پیدا کرد.");
+    });
+    $("#exportHistory").addEventListener("click", exportHistory);
+    $("#printResult").addEventListener("click", () => window.print());
+    $("#bankFavoritesToggle").addEventListener("click", () => { showFavoritesOnly = !showFavoritesOnly; bankPage = 1; renderBank(); });
     $("#retryExam").addEventListener("click", () => startExam(latestSettings));
     $("#backDashboard").addEventListener("click", () => showView("dashboard"));
     ["bankSearch", "bankSubject", "bankChapter", "bankLevel"].forEach((id) => {
