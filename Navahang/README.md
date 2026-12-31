@@ -40,7 +40,7 @@ https://qadryjfr39-debug.github.io/index.html/Navahang/
 
 ### ورود با GitHub (بدون ایمیل تأیید نواهنگ)
 
-برای دور زدن تأیید ایمیل، از روش امن OAuth استفاده می‌شود. کاربران از حساب GitHub خود وارد می‌شوند؛ رمز GitHub هرگز در نواهنگ دریافت یا ذخیره نمی‌شود.
+برای ورود اجتماعی، نواهنگ از OAuth رسمی GitHub استفاده می‌کند. کاربران با صفحهٔ امن GitHub وارد می‌شوند؛ رمز GitHub هرگز در نواهنگ دریافت یا ذخیره نمی‌شود. این روش به SMTP نواهنگ وابسته نیست، اما فعال‌سازی یک‌بارهٔ GitHub Provider در Supabase لازم است.
 
 ۱. در GitHub به [Developer settings → OAuth Apps](https://github.com/settings/developers) برو و **New OAuth App** را بساز.
 ۲. مقدار **Homepage URL** را برابر این آدرس بگذار:
