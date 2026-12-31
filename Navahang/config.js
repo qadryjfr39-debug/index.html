@@ -1,5 +1,5 @@
-// اطلاعات عمومی Supabase را اینجا قرار بده. کلید service_role را هرگز منتشر نکن.
+// Public client configuration. Never put a service_role key in this file.
 window.NAVAHANG_CONFIG = {
-  url: "YOUR_SUPABASE_PROJECT_URL",
-  anonKey: "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY"
+  url: "https://xajzopgvrkzxodgfcgbb.supabase.co",
+  anonKey: "sb_publishable_m52lMzYpVK5-Cvty6Yqhvw_RAonAiyg"
 };
