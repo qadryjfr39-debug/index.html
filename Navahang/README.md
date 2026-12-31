@@ -25,8 +25,8 @@
 ## انتشار
 این پوشه برای GitHub Pages آماده شده است. اگر Pages روی مخزن فعال باشد، نشانی پروژه به شکل زیر خواهد بود:
 
-`https://USERNAME.github.io/REPOSITORY/Navahang/`
+`https://qadryjfr39-debug.github.io/index.html/Navahang/`
 
-تنظیم Pages از GitHub → Settings → Pages و انتخاب main / root انجام می‌شود.
+صفحه GitHub Pages این مخزن از قبل فعال است. نشانی پروژه: https://qadryjfr39-debug.github.io/index.html/Navahang/
 
 تا پیش از وارد کردن تنظیمات Supabase، صفحه پیش‌نمایش است و ثبت‌نام، بارگذاری و پخش آنلاین بین کاربران فعال نمی‌شود. فایل‌های صوتی حداکثر ۳۰ مگابایت و کاورها حداکثر ۵ مگابایت هستند. فقط موسیقی‌ای را منتشر کن که اجازه انتشارش را داری.
