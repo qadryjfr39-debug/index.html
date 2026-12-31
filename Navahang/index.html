@@ -27,7 +27,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
 <script>
 (()=>{'use strict';
-const APP_BASE_URL='https://qadryjfr39-debug.github.io/index.html/Navahang/';const $=s=>document.querySelector(s),$=s=>[...document.querySelectorAll(s)],fmt=new Intl.NumberFormat('fa-IR'),cfg=window.NAVAHANG_CONFIG||{};let db=null,user=null,tracks=[],mine=[],queue=[],current=null,mode='login';const audio=$('#audio');
+const APP_BASE_URL='https://qadryjfr39-debug.github.io/index.html/Navahang/';const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],fmt=new Intl.NumberFormat('fa-IR'),cfg=window.NAVAHANG_CONFIG||{};let db=null,user=null,tracks=[],mine=[],queue=[],current=null,mode='login';const audio=$('#audio');
 const ready=!!(cfg.url&&cfg.anonKey&&!cfg.url.includes('YOUR_')&&!cfg.anonKey.includes('YOUR_'));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(s){$('#toast').textContent=s;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),2600)}
