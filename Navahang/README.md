@@ -36,3 +36,25 @@
 https://qadryjfr39-debug.github.io/index.html/Navahang/
 
 فایل‌های صوتی حداکثر ۳۰ مگابایت و کاورها حداکثر ۵ مگابایت هستند. فقط موسیقی‌ای را منتشر کن که اجازه انتشارش را داری.
+
+
+### ورود با GitHub (بدون ایمیل تأیید نواهنگ)
+
+برای دور زدن تأیید ایمیل، از روش امن OAuth استفاده می‌شود. کاربران از حساب GitHub خود وارد می‌شوند؛ رمز GitHub هرگز در نواهنگ دریافت یا ذخیره نمی‌شود.
+
+۱. در GitHub به [Developer settings → OAuth Apps](https://github.com/settings/developers) برو و **New OAuth App** را بساز.
+۲. مقدار **Homepage URL** را برابر این آدرس بگذار:
+
+`https://qadryjfr39-debug.github.io/index.html/Navahang/`
+
+۳. مقدار **Authorization callback URL** را دقیقاً این آدرس وارد کن:
+
+`https://xajzopgvrkzxodgfcgbb.supabase.co/auth/v1/callback`
+
+۴. پس از ساخت برنامه، **Client ID** و یک **Client Secret** بساز. این دو مقدار را فقط در داشبورد Supabase، بخش Authentication → Sign In / Providers → GitHub وارد و Provider را فعال کن. این اطلاعات را در فایل‌های سایت یا در چت منتشر نکن.
+
+۵. در Authentication → URL Configuration مطمئن شو Site URL و Redirect URLs شامل آدرس سایت نواهنگ هستند:
+
+`https://qadryjfr39-debug.github.io/index.html/Navahang/`
+
+پس از فعال‌شدن Provider، دکمه «ورود / ثبت‌نام با GitHub» در فرم ورود کار می‌کند. ورود ایمیل و رمز عبور قبلی نیز به‌عنوان روش جایگزین باقی می‌ماند؛ محدودیت ارسال ایمیل پیش‌فرض Supabase برای آن همچنان برقرار است.
